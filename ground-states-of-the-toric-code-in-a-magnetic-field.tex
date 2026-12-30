@@ -1,0 +1,881 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,lmodern,booktabs,longtable,graphicx,tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[section]{placeins}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,calc,patterns}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Ground states of the toric code in a magnetic field, and static charges},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\St}{\mathsf{S}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\spec}{spec}
+
+\title[Ground states of the toric code in a field]{Ground states of the toric code in a magnetic field, and static charges}
+\author[]{Yitzchak Shmalo}
+\date{December 2026}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}
+\subjclass[2020]{Primary 82B10, 81T25; Secondary 46L60, 47A55, 81Q10}
+\keywords{toric code, infinite volume ground states, anyons, lattice gauge theory, superselection sectors, Aharonov--Bohm Hardy inequality}
+
+\begin{document}
+
+\begin{abstract}
+Cha, Naaijkens and Nachtergaele showed that the toric code has ground states carrying one electric charge, one magnetic flux, or both, and expected that these do not survive a generic perturbation. We determine all ground states of the toric code in a small magnetic field $-h\sum\sigma^x-g\sum\sigma^z$. If $g$ and $h$ are positive, there is only the vacuum. If $g=0<h$, there are also the states with one static charge, and none with a flux. The two facts behind this are that every process moving a charge is proportional to $g$, and that a charge and a flux, which change the sign of the wave function when one circles the other, repel each other too strongly to bind. So the least energy of a charge and a flux together is the sum of their masses. We then add a static external charge. In the vacuum sector there is now a ground state, with a dynamical charge bound to the source by an attraction of order $h^4$, although the two total charges differ. So in the Hamiltonian model the statement corresponding to a conjecture of Barata and Nill, made for the Euclidean model, is false.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Kitaev's toric code~\cite{Kit03} is the basic example of topological order in two dimensions, and it is also the zero-coupling point of the $\Z_2$ lattice gauge theory of Wegner~\cite{Weg71} in the Hamiltonian form of Kogut and Susskind~\cite{KS75}. Its excitations are anyons: electric charges $e$ on vertices, magnetic fluxes $m$ on plaquettes, and their combination $\psi=e\times m$. A single anyon cannot be removed by any operation on a finite region.
+
+For the infinite plane one asks for all \emph{ground states}: states whose energy cannot be lowered by any local operation (Definition~\ref{def:ground}). There is exactly one state with no excitations~\cite{AFH07}. Cha, Naaijkens and Nachtergaele~\cite{CNN18} found all the others for the quantum double of any finite abelian group: apart from the frustration-free state they form three families, each carrying one anyon of type $e$, $m$ or $\psi$ at an arbitrary place. The spectral gap above the frustration-free state is stable under small perturbations~\cite{BHM10,MZ13,NSY22}, and so is the structure of the superselection sectors~\cite{CNN20}. For quantum double models of finite groups under small quasi-local perturbations, the determination of the ground states is reduced in~\cite{Shm26} to finding the minima of perturbed Hamiltonians in each sector; which minima are attained in a uniform magnetic field is the question treated here, and we do not use that reduction. About the charged ground states the authors of~\cite{CNN18} wrote that they do not expect them to survive a generic perturbation, ``since the anyon quasi-particles will, in general, not appear as time-invariant states''. We prove that expectation for the toric code in a small magnetic field and determine what is left: with both field components on, the vacuum is the only ground state.
+
+\subsection{The model}\label{sec:model}
+Qubits sit on the edges of $\Z^2$. For a vertex $v$ and a plaquette $p$ let $A_v=\prod_{l\ni v}\sigma^x_l$ and $B_p=\prod_{l\in\partial p}\sigma^z_l$, and\phantomsection\label{nt:stab} set
+\begin{equation}\label{eq:H}
+H=H_0+V,\qquad H_0=\sum_{s}n_s,\quad n_s=\frac{1-S_s}{2},\qquad V=-h\sum_l\sigma^x_l-g\sum_l\sigma^z_l ,
+\end{equation}
+where $s$ runs over all vertices and plaquettes and $S_s$ is $A_v$ or $B_p$. The field $g$ moves charges and the field $h$ moves fluxes. We take $g,h\ge 0$; the other signs are unitarily equivalent.
+
+\begin{thm}\label{thm:main}
+There is an absolute constant $\eps_0>0$ such that the following holds for $g,h\in[0,\eps_0]$.
+\begin{enumerate}
+\item[(i)] If $g=0<h$, the pure ground states are the vacuum $\omega_{h}$ and the states with one static charge: for every unit vector $\xi\in\ell^2(\Z^2)$ a state $\omega_\xi$ of the electric sector. There is no ground state in the magnetic sector and none in the sector of $\psi$.
+\item[(ii)] If $h=0<g$, the same holds with electric and magnetic exchanged.
+\item[(iii)] If $g>0$ and $h>0$, the model has exactly one ground state.
+\end{enumerate}
+\end{thm}
+
+In words, an anyon gives a ground state only while it cannot move. Figure~\ref{fig:phase} shows the three cases. At $g=h=0$ the classification of~\cite{CNN18} has four families, on each axis there are two, and off the axes only the vacuum remains. So the set of ground states is not an invariant of the phase, although the set of superselection sectors is one~\cite{CNN20}. An anyon that can move still exists as a sector; it has no state of lowest energy.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\fill[black!8] (0,0) rectangle (4.2,4.2);
+\draw[-Latex] (0,0) -- (4.8,0) node[right] {$h$ (moves fluxes)};
+\draw[-Latex] (0,0) -- (0,4.8) node[left] {$g$ (moves charges)};
+\draw[very thick] (0,0) -- (4.2,0);
+\draw[very thick,dashed] (0,0) -- (0,4.2);
+\fill (0,0) circle (2.4pt);
+\node at (2.2,2.3) {only the vacuum};
+\node[below] at (2.4,-0.05) {vacuum, static charges};
+\node[rotate=90,above] at (-0.05,2.0) {vacuum, static fluxes};
+\node[below left] at (0,0) {all four};
+\end{tikzpicture}
+\caption{The ground states of~\eqref{eq:H} near the toric code point (Theorem~\ref{thm:main} and, at the corner,~\cite{CNN18}). The set of ground states is largest at the single point $g=h=0$.}\label{fig:phase}
+\end{figure}
+
+\subsection{In gauge-theory language}
+On the axis $g=0$ every $A_v$ commutes with $H$. This is the Gauss law of a $\Z_2$ gauge theory without matter: the vertices with $A_v=-1$ are static external charges, $\sigma^x$ is the electric field and $B_p$ the magnetic flux. For small $h$ this theory is in its deconfined phase~\cite{Weg71,FS78}. Part~(i) says that each static charge gives a ground state, while a magnetic flux, which the electric field sets in motion, gives none, whether or not a static charge is present. With $g>0$ there is dynamical matter, the model of Fradkin and Shenker~\cite{FS79}, and part~(iii) says that for $h>0$ no charged ground state is left.
+
+\subsection{Why it is true}
+Three facts carry the proof.
+
+\emph{A ground state holds few anyons.} After a quasi-local change of variables the perturbation annihilates the unexcited state locally, term by term. Then one can compare a ground state with the state obtained by fusing together all anyons in a large box, and conclude that the expected total number of anyons is at most three. So every ground state lives in the four sectors and, sector by sector, is made of eigenvectors at the bottom of the spectrum of a Hamiltonian $H_X$.
+
+\emph{A single moving anyon has no eigenvector.} In the electric sector the eigenvalue equation reduces to one on $\ell^2(\Z^2)$, the position of the charge, by an operator that commutes with translations. In Fourier variables it is multiplication by
+\[
+f_E(k)=1-E+c_E-2g\big(\cos k_1+\cos k_2+O(\eps)\big),\qquad\eps=\max(g,h),
+\]
+with a constant $c_E$, so $f_E$ cannot vanish on a set of positive measure when $g>0$. The point is the factor $g$ in front of the error: at $g=0$ the Gauss law forbids a charge to move, so whatever the field $h$ does at higher order, it cannot move a charge without the help of $g$.
+
+\emph{A charge and a flux cannot bind.} Now the eigenvalue equation lives on the positions $(x,y)$ of the two particles, and translation invariance alone does not exclude a bound state. But moving the charge once around the flux multiplies the wave function by $-1$. At the lowest possible energy $E$ this gives, for the reduced operator $F(E)$,
+\begin{equation}\label{eq:idea}
+\langle\Psi,F(E)\Psi\rangle\ge\sum_{x,y}\Big(\frac{c\,(g+h)}{|x-y|^2}-\frac{C_N\,\eps^2}{(1+|x-y|)^N}\Big)|\Psi(x,y)|^2,
+\end{equation}
+which is positive because $g+h\ge\eps$. The first term is a lattice form of the Hardy inequality for a particle around a half flux, going back to Laptev and Weidl~\cite{LW99} in the continuum; on the square lattice it has a two-line proof (Lemma~\ref{lem:hardy}). The second term bounds the attraction that virtual processes can produce.
+
+\subsection{What existed before}
+The complete list of ground states at $g=h=0$ is due to Cha, Naaijkens and Nachtergaele~\cite{CNN18}, and we use their notion of ground state and their method of comparing a state with its image under a local operation. That ground states form a face of the state space is due to Bratteli, Kishimoto and Robinson~\cite{BKR78}. The change of variables rests on the stability theory of Bravyi, Hastings and Michalakis~\cite{BHM10} and of Michalakis and Zwolak~\cite{MZ13}, in the form given by Nachtergaele, Sims and Young~\cite{NSY22}, who treat frustration-free models with non-commuting terms. The superselection sectors of the toric code were constructed by Naaijkens~\cite{Naa11}. In Euclidean lattice gauge--Higgs models, charged states were constructed by Fredenhagen and Marcu~\cite{FM83}, and states with both kinds of charge by Barata and Nill~\cite{BN98}, who conjectured~\cite[Conjecture 3.3.4]{BN98} that in a charged sector the transfer matrix does not attain its norm when the external charges do not match the sector. With no external charges this says that charged sectors have no ground state. Theorem~\ref{thm:main}(iii) is the statement of that kind for the Hamiltonian $\Z_2$ model in a small field without external charges. With one external charge the corresponding statement fails (Theorem~\ref{thm:static}). Numerical phase diagrams of~\eqref{eq:H} are in~\cite{VDS09,TKPS10,WDP12}.
+
+\subsection{Plan}
+Symbols are listed in Appendix~\ref{app:notation}. Section~\ref{sec:reduction} changes variables and proves that whatever moves a charge carries a factor $g$. Section~\ref{sec:few} bounds the number of anyons and Section~\ref{sec:sectors} turns ground states into eigenvectors. Sections~\ref{sec:one} and~\ref{sec:two} show that there are no such eigenvectors, for one anyon and for a charge with a flux. Figure~\ref{fig:map} shows how the pieces fit. Section~\ref{sec:static} then adds a static charge.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=4pt},>=Latex]
+\node (r) at (0,0) {change of variables\\ Proposition~\ref{prop:reduction}, Lemma~\ref{lem:gauge}};
+\node (f) at (-3.6,-1.6) {at most 3 anyons\\ Proposition~\ref{prop:few}};
+\node (e) at (-3.6,-3.2) {eigenvectors at the\\ bottom, Proposition~\ref{prop:eigen}};
+\node (o) at (1.2,-1.9) {one anyon: none\\ Proposition~\ref{prop:one}};
+\node (h) at (4.8,-1.0) {sign, Hardy\\ Lemma~\ref{lem:hardy}};
+\node (t) at (4.8,-2.6) {charge and flux: none\\ Proposition~\ref{prop:two}};
+\node (m) at (0.6,-4.6) {Theorem~\ref{thm:main}};
+\draw[->] (r) -- (f); \draw[->] (f) -- (e); \draw[->] (e) -- (m);
+\draw[->] (r) -- (o); \draw[->] (o) -- (m);
+\draw[->] (r) -- (t); \draw[->] (h) -- (t); \draw[->] (t) -- (m);
+\end{tikzpicture}
+\caption{How the statements feed into Theorem~\ref{thm:main}. The left branch turns ground states into eigenvectors; the two right branches show that the eigenvectors do not exist.}\label{fig:map}
+\end{figure}
+
+\section{Setting}\label{sec:setting}
+
+This section fixes the notion of ground state and describes the representations in which anyons live. Figure~\ref{fig:lattice} shows the two kinds of stabilizers and how strings create and move anyons.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\draw[step=1,black!35] (-0.4,-0.4) grid (7.4,4.4);
+\draw[very thick] (0.5,2) -- (1.5,2); \draw[very thick] (1,1.5) -- (1,2.5);
+\node at (1.35,2.3) {\small$A_v$};
+\draw[very thick] (2,0) rectangle (3,1); \node at (2.5,0.5) {\small$B_p$};
+\draw[line width=2.2pt] (3,3) -- (4,3) -- (5,3) -- (5,4);
+\fill (3,3) circle (4.5pt); \fill (5,4) circle (4.5pt);
+\node[above] at (3,3.1) {\small$e$}; \node[right] at (5.1,4) {\small$e$};
+\draw[thick,dashed] (4.5,0.5) -- (6.5,0.5) -- (6.5,1.5);
+\foreach \p in {(5,0.5),(6,0.5),(6.5,1)} \fill[black!55] \p circle (1.8pt);
+\node[draw,fill=white,inner sep=2.6pt] at (4.5,0.5) {}; \node[draw,fill=white,inner sep=2.6pt] at (6.5,1.5) {};
+\node[above] at (4.5,0.65) {\small$m$}; \node[above] at (6.5,1.65) {\small$m$};
+\end{tikzpicture}
+\caption{Qubits sit on edges. A product of $\sigma^z$ along a path creates charges $e$ at its two ends; a product of $\sigma^x$ along a path of the dual lattice (dashed) creates fluxes $m$.}\label{fig:lattice}
+\end{figure}
+
+\subsection{States and ground states}
+\phantomsection\label{nt:lat}Let $E$ be the set of edges of $\Z^2$, $\St$ the set of vertices and plaquettes, and $\cA$ the quasi-local algebra of the qubits on $E$. The formal sum~\eqref{eq:H} defines a dynamics $\tau_t$ on $\cA$ with generator $\delta(A)=\lim_\Lambda[H_\Lambda,A]$ for local $A$.
+
+\begin{defn}\label{def:ground}
+A state $\omega$ of $\cA$ is a \emph{ground state} if $\omega(A^*\delta(A))\ge0$ for all local $A$.
+\end{defn}
+
+This is the usual definition~\cite{BKR78}; it says that no local operation lowers the energy.
+
+\subsection{Anyons}
+For $g=h=0$ the unique state with $\omega_0(n_s)=0$ for all $s$ is the toric code state. A \emph{syndrome} is a finite set $a\subset\St$, the positions of the anyons. A \emph{charge type} $X\in\{1,e,m,\psi\}$ records the parity of the number of vertices and of plaquettes in $a$: $(\text{even},\text{even})$, $(\text{odd},\text{even})$, $(\text{even},\text{odd})$, $(\text{odd},\text{odd})$. \phantomsection\label{nt:sec}For each $X$ there is an irreducible representation $\pi_X$ of $\cA$ on $\cH_X$ with an orthonormal basis $\ket a$, one vector for each syndrome of type $X$, such that $\pi_X(n_s)\ket a=\one[s\in a]\ket a$; $\pi_1$ is the GNS representation of $\omega_0$, and the others are obtained from it by moving one end of a string of Pauli operators to infinity~\cite{Naa11}. The four representations are pairwise inequivalent. We write $|a|$ for the number of elements of $a$, so $H_0\ket a=|a|\ket a$ on $\cH_X$. \phantomsection\label{nt:num}The \emph{anyon number} of a state $\omega$ is $N(\omega)=\sum_{s\in\St}\omega(n_s)\in[0,\infty]$.
+
+\section{A change of variables}\label{sec:reduction}
+
+The vacuum of~\eqref{eq:H} is not $\omega_0$: the field creates and destroys pairs everywhere. This section removes those processes.
+
+\phantomsection\label{nt:pair}For an edge $l$ with end vertices $u,v$ and neighbouring plaquettes $p,q$ let
+\[
+P^\pm_l=\frac{1\pm A_uA_v}{2},\qquad R^\pm_l=\frac{1\pm B_pB_q}{2}.
+\]
+On the range of $P^-_l$ exactly one of $u,v$ is excited, and $\sigma^z_l$ moves that charge to the other end. On the range of $P^+_l$ it creates or destroys a pair (Figure~\ref{fig:moves}). Set
+\[
+V_1=-g\sum_l\sigma^z_lP^-_l-h\sum_l\sigma^x_lR^-_l .
+\]
+The operator $V_1$ commutes with $H_0$: it only moves anyons. It annihilates the unexcited state, and since $\sum_l(n_u+n_v)=4\sum_vn_v$,
+\begin{equation}\label{eq:V1bound}
+\pm V_1\le 4\max(g,h)\,H_0 .
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\foreach \y/\a/\b/\c/\d in {0/black/white/white/black, -1.2/white/white/black/black} {
+\draw[very thick] (0,\y) -- (1.4,\y); \draw[very thick] (3,\y) -- (4.4,\y);
+\draw[fill=\a] (0,\y) circle (3.5pt); \draw[fill=\b] (1.4,\y) circle (3.5pt);
+\draw[fill=\c] (3,\y) circle (3.5pt); \draw[fill=\d] (4.4,\y) circle (3.5pt);
+\draw[-Latex,thick] (1.8,\y) -- (2.6,\y);
+}
+\node[above] at (0,0.1) {\small$u$}; \node[above] at (1.4,0.1) {\small$v$};
+\node[right] at (4.9,0) {\small$\sigma^z_lP^-_l$: a charge hops};
+\node[right] at (4.9,-1.2) {\small$\sigma^z_lP^+_l$: a pair appears};
+\end{tikzpicture}
+\caption{The two things the field can do to the end vertices $u,v$ of an edge $l$. A full dot is a charge. Hopping commutes with $H_0$ and is kept in $V_1$; creation and annihilation of pairs is removed by the change of variables of Lemma~\ref{lem:SW}.}\label{fig:moves}
+\end{figure}
+
+\begin{lem}\label{lem:SW}
+Let $S=-\frac g2\sum_l\sigma^z_lP^+_lA_u-\frac h2\sum_l\sigma^x_lR^+_lB_p$. Then $S^*=-S$, $[S,H_0]=-(V-V_1)$, and there is a quasi-local automorphism $\gamma_1$ of $\cA$, $\gamma_1=\lim e^{S_\Lambda}(\cdot)\,e^{-S_\Lambda}$, with
+\[
+\gamma_1(H_0+V)=H_0+V_1+V_2,
+\]
+where $V_2$ is a sum of terms supported in balls of radius $r$ with norm at most $C\eps^2e^{-\mu r}$, $\eps=\max(g,h)$.
+\end{lem}
+
+\begin{proof}
+The operator $\sigma^z_l$ anticommutes with $A_u$ and with $A_v$ and commutes with every $B$. Hence $(\sigma^z_lP^+_lA_u)^*=P^+_lA_u\sigma^z_l=-\sigma^z_lP^+_lA_u$, and $[\sigma^z_l,n_u+n_v]=-\sigma^z_l(A_u+A_v)$. On the range of $P^+_l$ we have $A_v=A_u$, so $[\sigma^z_lP^+_lA_u,H_0]=-2\sigma^z_lP^+_l$. The terms in $h$ are treated in the same way, and this gives $[S,H_0]=-(V-V_1)$ with $V-V_1=-g\sum\sigma^z_lP^+_l-h\sum\sigma^x_lR^+_l$. Expanding,
+\[
+e^{S}(H_0+V)e^{-S}=H_0+V_1+[S,V_1]+\tfrac12[S,V-V_1]+\cdots ,
+\]
+and the terms not displayed are of higher order in $S$. The bounds on $V_2$ and the existence of $\gamma_1$ follow from the Lieb--Robinson bound for the finite-range anti-Hermitian interaction $S$, of strength $O(\eps)$, at time one; see~\cite{NSY22}.
+\end{proof}
+
+\begin{prop}\label{prop:reduction}
+For $\eps=\max(g,h)$ small there is a quasi-local automorphism $\gamma$ of $\cA$ with $\gamma(H)=H_0+W$ up to a constant, $W=\sum_bW_b$, where each $W_b$ is supported in a ball $b$ and
+\begin{equation}\label{eq:annihil}
+\Pi_bW_b=W_b\Pi_b=0,\qquad \Pi_b=\one\big[N_b=0\big],\quad N_b=\sum_{s\in \St(b)}n_s,
+\end{equation}
+$\St(b)$ being the set of vertices and plaquettes $s$ such that some operator supported in $b$ fails to commute
+with $A_s$ or $B_s$. Moreover $W=V_1+\Phi$, where the terms of $\Phi$ satisfy $\|\Phi_b\|\le C\eps^2G(\mathrm{rad}\,b)$ with $G$ decaying faster than any power. The construction commutes with lattice translations and the point reflection, the matrices of $\gamma(\cdot)$ are real when the arguments are real in the $\sigma^z$ basis, and if $g=0$ then every $W_b$ commutes with every $A_v$.
+\end{prop}
+
+\begin{proof}
+Write $H_0+V_1=\sum_lh_l$ with $h_l=\frac14(n_u+n_v+n_p+n_q)-g\sigma^z_lP^-_l-h\sigma^x_lR^-_l$. Since $\sigma^z_lP^-_l\le P^-_l\le n_u+n_v$, and similarly for the other term, $h_l\ge0$ for $g,h<1/4$, and $h_l\psi=0$ if and only if $\psi$ has no excitation at $u,v,p,q$. So $H_0+V_1$ is frustration free with the same local ground spaces as $H_0$. In particular it satisfies local topological quantum order exactly, and by~\eqref{eq:V1bound} its gap is at least $1-4\eps$. The gap is also local: since $\sigma^z_lP^-_l\le n_u+n_v$ we have $h_l\ge(\frac14-\eps)(n_u+n_v+n_p+n_q)$, so for every ball the sum of the $h_l$ inside it has gap at least $\frac14-\eps$ above its kernel. These are the hypotheses of~\cite[Assumption~4.1]{NSY22} for the perturbation $V_2$ of Lemma~\ref{lem:SW}, whose norm is $O(\eps^2)$. By~\cite[Theorems~4.8, 5.1 and~5.3]{NSY22} the spectral flow $\gamma_2$ from $H_0+V_1$ to $H_0+V_1+V_2$ transforms the latter into $H_0+V_1+\Phi$ plus a constant, with terms $\Phi_b$ satisfying~\eqref{eq:annihil}, the bounds being uniform in the volume and linear in the size of $V_2$. For the toric code local topological quantum order is exact for balls up to a size comparable with the volume, so the remainder~\cite[(5.12)]{NSY22} disappears in the thermodynamic limit. Passing to the thermodynamic limit as in~\cite[Section~6]{NSY22} and putting $\gamma=\gamma_2\circ\gamma_1$ gives the claim. All steps are built from partial traces, the projections $\Pi_b$ and the dynamics of real Hamiltonians, filtered by an odd function; they preserve the symmetries listed. Finally~\eqref{eq:annihil} holds for the terms of $V_1$ with $\St(b)=\{u,v\}$ or $\{p,q\}$.
+\end{proof}
+
+The next lemma is what separates the two fields. Let $\mathbb E(T)$ be the average of $UTU^*$ over the group generated by the $A_v$ (a finite average for each local $T$); it is the projection onto operators which commute with all $A_v$, that is, which move no charge. Let $\mathbb F$ be the same with the $B_p$.
+
+\begin{lem}[Whatever moves a charge carries a factor $g$]\label{lem:gauge}
+For every $N$ and every ball $b$ of radius $r$,
+\[
+\|(1-\mathbb E)\Phi_b\|\le C_N\,g\,\eps\,(1+r)^{-N},\qquad\|(1-\mathbb F)\Phi_b\|\le C_N\,h\,\eps\,(1+r)^{-N}.
+\]
+\end{lem}
+
+\begin{proof}
+We prove the first bound; the second is dual. Write $\Phi_b(g,h)$ to show the dependence on the fields. At $g=0$ every ingredient of the construction commutes with conjugation by every $A_v$: the generator $S$, hence $\gamma_1$ and $V_2$; the Hamiltonians $H(r)=H_0+V_1+rV_2$, $0\le r\le1$, hence their spectral flow; the projections $\Pi_b$; and partial traces, which commute with conjugation by any product of Pauli operators. So $\Phi_b(0,h)$ commutes with all $A_v$ and $(1-\mathbb E)\Phi_b(g,h)=(1-\mathbb E)\big(\Phi_b(g,h)-\Phi_b(0,h)\big)$. It is therefore enough to bound $\partial_g\Phi_b$ by $C_N\eps(1+r)^{-N}$.
+
+In~\cite[Theorem~5.3]{NSY22} the terms $\Phi_b$ are obtained by a linear operation, built from partial traces and the ground state projections of $H_0$ (which do not depend on the fields), from the terms~\cite[Theorem~4.8 and (4.26)]{NSY22}
+\[
+\Phi^{(1)}_x=\alpha_1\big(\mathcal F_1(h_x+V_{2,x})\big)-\mathcal F_0(h_x)
+=\alpha_1\big(\mathcal F_1(V_{2,x})\big)+\int_0^1\frac{d}{dr}\,\alpha_r\big(\mathcal F_r(h_x)\big)\,dr ,
+\]
+where $h_x$ are the local terms of $H_0+V_1$, $V_{2,x}$ is the part of $V_2$ near $x$, $\mathcal F_r(T)=\int w(t)\,\tau^{H(r)}_t(T)\,dt$ with a function $w$ decaying faster than any power, and $\alpha_r$ is the spectral flow, generated by $D(r)=\sum_x\int W(t)\,\tau^{H(r)}_t(V_{2,x})\,dt$ with $W$ of the same kind. Both terms on the right vanish with $V_2$. Now differentiate in $g$; all operators below are quasi-local with tails decaying faster than any power, by the Lieb--Robinson bounds and the estimates of~\cite{NSY19}.
+(a) $V_2$ is a convergent commutator series in $g,h$ which starts at second order, so $\|V_{2,x}\|=O(\eps^2)$ and $\|\partial_gV_{2,x}\|=O(\eps)$.
+(b) The derivative $\partial_gH(r)$ is a sum of local terms of size $O(1)$, and $\partial_g\tau_t(T)=i\int_0^t\tau_u\big([\partial_gH(r),\tau_{t-u}(T)]\big)du$ is bounded by a polynomial in $t$ and in the radius of the support of $T$, times $\|T\|$.
+(c) Hence $\partial_g\mathcal F_r(V_{2,x})=O(\eps)$, the local terms of $\partial_gD(r)$ are $O(\eps)$, and the same holds for $\partial_g$ of $\frac d{dr}\mathcal F_r(h_x)$, which vanishes with $V_2$ too.
+(d) Finally $\partial_g\alpha_r(T)=i\int_0^r\alpha_u\big([\partial_gD(u),\alpha_u^{-1}\alpha_r(T)]\big)du$ is $O(\eps)$ times the size of the support of $T$.
+Together these give $\partial_g\Phi^{(1)}_x=O(\eps)$. Note that $\partial_g\mathcal F_0(h_x)$ by itself is not small; it cancels only in the displayed identity.
+\end{proof}
+
+Since $\gamma$ is an automorphism, $\omega$ is a ground state for $H$ if and only if $\omega\circ\gamma^{-1}$ is a ground state for $H'=H_0+W$. \emph{From here on we study $H'$}, and write $\omega$ for its ground states. From~\eqref{eq:annihil},
+\begin{equation}\label{eq:form}
+-\|W_b\|\,N_b\le W_b\le\|W_b\|\,N_b,\qquad \beta:=\sup_{s\in\St}\sum_{b:\,s\in\St(b)}\|W_b\|\le C\eps .
+\end{equation}
+For $\ell\ge0$ let $\beta_\ell$ and $\beta^\Phi_\ell$ be the same supremum restricted to balls of radius at least $\ell$, for $W$ and for $\Phi$. Then $\beta^\Phi_\ell\le C_N\eps^2(1+\ell)^{-N}$ for every $N$, and $\beta_\ell=\beta^\Phi_\ell$ for $\ell>1$.
+
+\section{A ground state has at most three anyons}\label{sec:few}
+
+\begin{prop}\label{prop:few}
+If $\beta\le 1/5$ then every ground state $\omega$ of $H'$ has $N(\omega)\le 2(1+\beta)/(1-\beta)\le3$.
+\end{prop}
+
+\begin{proof}
+\phantomsection\label{nt:box}Let $\St_R$ be the vertices and plaquettes contained in the box $[-R,R]^2$, and $N(R)=\sum_{s\in\St_R}\omega(n_s)$. For a syndrome $a\subset\St_R$ let $\Pi_a$ be the projection onto configurations in which the excited elements of $\St_R$ are exactly those of $a$, and let $U_a$ be a product of Pauli operators on edges inside the box which fuses the anyons of $a$: it leaves at most one excited vertex and one excited plaquette, both at the center (Figure~\ref{fig:reset}). We apply $\sigma^z$ on edges with both ends in the box and $\sigma^x$ across edges with both neighbouring plaquettes in the box (Figure~\ref{fig:boxedges}). Strings of the first kind move charges, strings of the second kind move fluxes, and they change no $n_s$ outside $\St_R$. The operators $K_a=U_a\Pi_a$ are local and $\sum_aK_a^*K_a=1$. Summing $\omega(K_a^*\delta(K_a))\ge0$ over $a$ gives
+\begin{equation}\label{eq:channel}
+0\le\sum_{T}\big(\omega(\Theta(T))-\omega(T)\big),\qquad \Theta(T)=\sum_aK_a^*TK_a,
+\end{equation}
+where $T$ runs over the terms $n_s$ and $W_b$ that do not commute with all $K_a$; the sum converges absolutely. Now $\Theta$ is positive and unital, $\Theta(n_s)=n_s$ for $s\notin\St_R$, and for $s\in\St_R$ the value of $\Theta(n_s)$ is $0$ unless $s$ is one of the two central positions, where it is at most $1$. So the terms $n_s$ contribute at most $2-N(R)$. For a term $W_b$ meeting the box, \eqref{eq:form} gives $|\omega(\Theta(W_b))|+|\omega(W_b)|\le\|W_b\|\,\big(\omega(\Theta(N_b))+\omega(N_b)\big)$, and $\Theta(N_b)$ is bounded by the number of excitations of $\St(b)$ outside $\St_R$ plus the number of central positions in $\St(b)$. Summing over $b$,
+\[
+(1-\beta)N(R)\le 2(1+\beta)+2\sum_{s\notin\St_R}\omega(n_s)\,t\big(d(s,\St_R)\big),\qquad t(d)=\beta_{d/2},
+\]
+since a ball that contains $s$ and meets the box has radius at least $d(s,\St_R)/2$. In terms of $N(\cdot)$ the last sum is at most $\sum_{d\ge1}t(d)\,(N(R+d)-N(R+d-1))$, with $t$ non-increasing and $\sum_dt(d)d^2<\infty$.
+
+The sequence $N(R)$ is non-decreasing and at most $C(R+1)^2$. Average the inequality over $M\le R\le 2M$. The sum over $R$ of the differences telescopes, and we get
+\[
+(1-\beta)(M+1)N(M)\le 2(1+\beta)(M+1)+2\sum_{d\ge1}t(d)\,N(2M+d).
+\]
+With $N(R)\le C(R+1)^2$ the last sum is $O(M^2)$, so $N(M)=O(M)$. Inserting this, the sum is $O(M)$, so $N(M)$ is bounded. Let $N(\infty)$ be its limit. Returning to the inequality for a single $R$, the last sum is at most $t(1)\,(N(\infty)-N(R))\to0$. Hence $(1-\beta)N(\infty)\le2(1+\beta)$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.55]
+\begin{scope}
+\draw[step=1,black!25] (-0.4,-0.4) grid (6.4,6.4);
+\draw[thick,dashed] (0.5,0.5) rectangle (5.5,5.5);
+\foreach \p in {(1,4),(2,2),(4,5),(5,2),(4,3)} \fill \p circle (5pt);
+\fill[white,draw=black] (6.2,6.2) circle (5pt);
+\node at (3,-1) {anyons in a ground state};
+\end{scope}
+\node at (7.7,3) {\Large$\Rightarrow$};
+\begin{scope}[xshift=9cm]
+\draw[step=1,black!25] (-0.4,-0.4) grid (6.4,6.4);
+\draw[thick,dashed] (0.5,0.5) rectangle (5.5,5.5);
+\fill (3,3) circle (5pt);
+\foreach \p in {(1,4),(2,2),(4,5),(5,2),(4,3)} \draw[black!55,very thick] \p -- (3,3);
+\fill[white,draw=black] (6.2,6.2) circle (5pt);
+\node at (3,-1) {after the local operation $\Theta$};
+\end{scope}
+\end{tikzpicture}
+\caption{The comparison used in Proposition~\ref{prop:few}. All anyons inside the box are fused at its center; only those of one parity cannot disappear. A ground state gains nothing from this, so it cannot have held many.}\label{fig:reset}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1]
+\foreach \i in {0,...,3} { \draw[black!25] (\i,3) -- (\i,3.6); \draw[black!25] (\i,0) -- (\i,-0.6);
+  \draw[black!25] (0,\i) -- (-0.6,\i); \draw[black!25] (3,\i) -- (3.6,\i); }
+\draw[very thick] (0,0) grid (3,3);
+\foreach \i in {0.5,1.5,2.5} { \draw[thick,dashed] (\i,0.5) -- (\i,2.5); \draw[thick,dashed] (0.5,\i) -- (2.5,\i); }
+\foreach \i in {0,...,3} \foreach \j in {0,...,3} \fill (\i,\j) circle (2pt);
+\foreach \i in {0.5,1.5,2.5} \foreach \j in {0.5,1.5,2.5} \node[draw,fill=white,inner sep=1.8pt] at (\i,\j) {};
+\end{tikzpicture}
+\caption{The operations used inside the box. Solid: edges with both ends in the box, where $\sigma^z$ moves a charge; this includes the boundary. Dashed: steps of a flux between two plaquettes of the box, made by $\sigma^x$ on the edge crossed. Both sets connect all positions of their kind.}\label{fig:boxedges}
+\end{figure}
+
+\section{Reduction to eigenvectors}\label{sec:sectors}
+
+\begin{lem}\label{lem:normal}
+A state with $N(\omega)<\infty$ is normal for $\pi_1\oplus\pi_e\oplus\pi_m\oplus\pi_\psi$.
+\end{lem}
+
+\begin{proof}
+Given $\eta>0$ choose $R$ with $\sum_{s\notin\St_R}\omega(n_s)<\eta$. For $M>R$ let $Q_M$ project onto configurations without excitations in $\St_M\setminus\St_R$; then $\omega(1-Q_M)<\eta$, so the state $\omega_M=\omega(Q_M\,\cdot\,Q_M)/\omega(Q_M)$ is within $3\sqrt\eta$ of $\omega$ in norm (gentle measurement). A weak-$*$ limit $\omega'$ of $\omega_M$ has $\omega'(n_s)=0$ for all $s\notin\St_R$ and $\|\omega'-\omega\|\le3\sqrt\eta$. By the pinching inequality $\omega'\le n\sum_a\omega'(\Pi_a\,\cdot\,\Pi_a)$, where $a$ runs over the $n=2^{|\St_R|}$ configurations in $\St_R$. Each functional $\omega'(\Pi_a\,\cdot\,\Pi_a)$ determines every $n_s$, so it is a multiple of the unique state with that syndrome~\cite{AFH07}, which is a vector state in some $\pi_X$. Hence $\omega'$ is dominated by a normal functional and is normal. Normal states form a norm-closed set.
+\end{proof}
+
+On $\cH_X$ define $H_X=H_0+W$ by the quadratic form: by~\eqref{eq:form} the form of $W$ is bounded by $\beta$ times that of $H_0$, so $H_X$ is self-adjoint with $H_X\ge(1-\beta)H_0$~\cite[Theorem~X.17]{RS75}, and $e^{itH_X}\pi_X(\cdot)e^{-itH_X}=\pi_X(\tau'_t(\cdot))$, where $\tau'$ is the dynamics of $H'$. \phantomsection\label{nt:hx}Let $E_X=\inf\spec H_X$.
+
+\begin{prop}\label{prop:eigen}
+The ground states of $H'$ are the states $\sum_X\lambda_X\,\mathrm{tr}(\rho_X\pi_X(\cdot))$ with $\lambda_X\ge0$, $\sum\lambda_X=1$, and $\rho_X$ a density matrix supported on $\ker(H_X-E_X)$. Moreover $E_1=0$ and $\ker H_1=\mathbb C\ket\emptyset$.
+\end{prop}
+
+\begin{proof}
+If $\psi\in\ker(H_X-E_X)$ is a unit vector and $A$ is local, then $\omega_\psi(A^*\delta(A))$ is the form of $H_X-E_X$ at $\pi_X(A)\psi$, which is non-negative. Conversely let $\omega$ be a ground state. By Proposition~\ref{prop:few} and Lemma~\ref{lem:normal} it is a combination of normal states $\omega_X$ of the four inequivalent irreducible representations. Ground states form a face of the state space~\cite{BKR78}, so each $\omega_X=\mathrm{tr}(\rho_X\pi_X(\cdot))$ is a ground state, hence invariant under $\tau'$. By irreducibility $\rho_X$ commutes with $e^{itH_X}$, so it is a combination of projections on eigenvectors $\psi$ of $H_X$, each of which gives a ground state again. If $H_X\psi=\mu\psi$ then the form of $H_X-\mu$ is non-negative on $\pi_X(\cA_{\mathrm{loc}})\psi$. These vectors form a core of the form: choose a basis vector $\ket{a_0}$ with $\langle a_0|\psi\rangle\ne0$; for every other basis vector $\ket a$ there is a product $U$ of Pauli operators carrying $\ket{a_0}$ to $\ket a$, and if $\Pi$ projects onto the configuration of $a_0$ in a box then $U\Pi\psi$ tends to $\pm\langle a_0|\psi\rangle\ket a$ in form norm as the box grows. So $\mu=E_X$. In the sector $1$, $H_1\ket\emptyset=0$ by~\eqref{eq:annihil} and $H_1\ge(1-\beta)H_0$.
+\end{proof}
+
+It remains to decide which of $\ker(H_e-E_e)$, $\ker(H_m-E_m)$, $\ker(H_\psi-E_\psi)$ is trivial.
+
+\section{One anyon}\label{sec:one}
+
+\phantomsection\label{nt:red}On $\cH_X$, $X\ne1$, we have $H_0\ge1$, and $K=H_0^{-1/2}WH_0^{-1/2}$ is bounded with $\|K\|\le\beta$. The equation $H_X\psi=E\psi$ is equivalent to $M(E)\phi=0$, where $M(E)=1+K-EH_0^{-1}$ and $\phi=H_0^{1/2}\psi$. Let $P$ project onto the syndromes with the smallest possible number $n_X$ of anyons ($n_e=n_m=1$, $n_\psi=2$), and $Q=1-P$, so $H_0\ge n_X+2$ on the range of $Q$. For $E<(n_X+2)(1-\beta)$ the operator $QM(E)Q$ is positive and invertible on that range. Hence $H_X$ has the eigenvalue $E$ exactly when the bounded operator
+\[
+F_X(E)=n_X\Big(PM(E)P-PKQ\,\big(QM(E)Q\big)^{-1}QKP\Big)
+\]
+on the range of $P$ has a non-trivial kernel. It satisfies $F_X(E)-F_X(E')\ge E'-E$ for $E<E'$.
+
+Since $V_1$ does not change the number of anyons, $PV_1Q=0$. So
+\begin{equation}\label{eq:F}
+F_X(E)=(n_X-E)+PV_1P+R_X(E),\qquad \|R_X(E)\|\le C\eps^2 .
+\end{equation}
+
+\begin{lem}\label{lem:local}
+Let $E\le 5/2$ when $X=\psi$, and $E\le 2$ otherwise. Let $a,a'$ be syndromes in the range of $P$ and $d$ the largest distance by which an anyon is moved from $a$ to $a'$. Then for every $N$
+\[
+|\bra{a'}R_X(E)\ket a|\le C_N\,\kappa\,(1+d)^{-N},
+\]
+where one may take $\kappa=\eps^2$ in all cases, $\kappa=g\eps$ if the charges of $a$ and $a'$ are at different positions, and $\kappa=h\eps$ if the fluxes are.
+\end{lem}
+
+\begin{proof}
+By~\eqref{eq:F} the operator $R_X$ is the sum of $P\Phi P$ and a second-order term containing $(QM(E)Q)^{-1}$. Write this inverse as a Neumann series around $D=Q(1-EH_0^{-1})Q$, which is bounded below by a positive constant, with $\|D^{-1}QKQ\|<1/2$. A term of order $n$ is a product of $n+2$ factors built from $K$ and $D^{-1}$, the two outer ones involving only $\Phi$, because $PV_1Q=0$.
+
+\emph{Locality.} Split $K=K_{<\ell}+K_{\ge\ell}$ according to the radius of the balls; $\|K_{\ge\ell}\|\le\beta_\ell$. By~\eqref{eq:annihil} a factor acts only if its ball contains an anyon, and it changes the syndrome only inside its ball, where it preserves the parity of the number of charges and of the number of fluxes. Hence in a product of factors the charge of $a$ and the charge of $a'$, if they differ, lie in one connected component of the union of the balls, and so do the fluxes (Figure~\ref{fig:cluster}): the charge cannot be exchanged for one made near the flux. A connected union of $n+2$ balls of radius less than $\ell$ has diameter less than $2\ell(n+2)$, so a product of $n+2$ short factors moves no anyon that far. With $\ell=d/(3(n+2))$ the matrix element comes only from products with a long factor. This gives $\kappa=\eps^2$ after summing over $n$; the first-order term $P\Phi P$ needs a ball of radius at least $d/2$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\foreach \p in {(0,0),(0.75,0.2),(1.5,0.1),(2.2,0.45)} \draw[fill=black!8] \p circle (0.55);
+\foreach \p in {(5.6,0.2),(6.2,-0.2),(6.0,0.7)} \draw[fill=black!8] \p circle (0.55);
+\fill (0,0) circle (3pt) node[below] {\small$x$};
+\draw[thick] (2.35,0.5) circle (3pt) node[above] {\small$x'$};
+\draw[-Latex,thick] (0.15,0.02) .. controls (0.9,0.55) and (1.6,-0.2) .. (2.22,0.47);
+\node[draw,fill=black,inner sep=2pt] at (5.7,0.15) {}; \node[left] at (5.6,0.15) {\small$y$};
+\node at (1.2,-1.0) {\small cluster of the charge}; \node at (5.9,-1.0) {\small cluster of the flux};
+\end{tikzpicture}
+\caption{Why a product of few short factors cannot move an anyon far. Each disc is the ball of one factor and contains an anyon when the factor acts. The charge can go from $x$ to $x'$ only through a connected chain of balls; balls around the flux at $y$ that do not touch that chain cannot help.}\label{fig:cluster}
+\end{figure}
+
+\emph{The factor $g$.} Suppose the charges move. Write $K=K_0+\Delta$ with $K_0=\mathbb E K$ and $\Delta=(1-\mathbb E)K$. The reduced operator formed with $K_0$ instead of $K$ commutes with all $A_v$, so it has no matrix element from $a$ to $a'$, and we may subtract it. In the difference every product contains at least one factor $\Delta$. By Lemma~\ref{lem:gauge}, and since the hopping part $V_1$ of a charge is $g$ times a fixed operator, $\|\Delta\|\le Cg$, while $\|P\Delta Q\|$ and $\|Q\Delta P\|$ are at most $Cg\eps$ and the part of $\Delta$ coming from balls of radius at least $\ell$ is at most $C_Ng\eps(1+\ell)^{-N}$. So each product in the second-order term is $O(g\eps^3)$, the first-order term $P\Delta P$ beyond the hopping is $O(g\eps)$, and a long factor contributes its smallness whether it is the factor $\Delta$ or another one. The case of the fluxes is dual.
+\end{proof}
+
+\phantomsection\label{nt:band}Now let $X=e$, so that the range of $P$ is $\ell^2(\Z^2)$, with $\ket x$ the state with one charge at $x$. Translations act on $\cH_e$ by unitaries $T_a$ with $T_a\ket x=\ket{x+a}$, and they commute with $H_e$. The phases of the $\ket x$ are those given by strings, so that $\bra{x'}PV_1P\ket x=-g$ for neighbours $x,x'$. By~\eqref{eq:F} and translation invariance, $F_e(E)$ is multiplication in Fourier variables by
+\[
+f_E(k)=1-E+c_E-2g(\cos k_1+\cos k_2)+r_E(k),\qquad \sum_{1\le|\alpha|\le2}\sup_k|\partial^\alpha r_E(k)|\le C\,g\,\eps,
+\]
+where $c_E$ is a constant of size $O(\eps^2)$ and the bound on $r_E$ is Lemma~\ref{lem:local} with $\kappa=g\eps$ and $N$ large.
+
+So $f_E$ is a small perturbation of $\cos k_1+\cos k_2$, whose level lines are curves (Figure~\ref{fig:level}); Figure~\ref{fig:bands} shows the bottom of the spectrum which results.
+
+\begin{prop}\label{prop:one}
+If $g>0$ and $\eps$ is small then $H_e$ has no eigenvalue in $(-\infty,2]$, while $E_e\le1+\beta$. The same holds for $H_m$ with $h$ in place of $g$.
+\end{prop}
+
+\begin{figure}[ht]
+\centering
+\input{figs/level}
+\caption{Level lines of $\cos k_1+\cos k_2$ on the Brillouin zone. The symbol $f_E$ of the one-anyon operator is a small perturbation of this function, so its zero set is a curve and has area zero.}\label{fig:level}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=50cm,y=1.5cm]
+\fill[black!15] (0,1) -- (0.1,1.4) -- (0.1,0.6) -- cycle;
+\fill[black!30] (0,2) -- (0.1,2.8) -- (0.1,1.2) -- cycle;
+\draw[very thick] (0,0) -- (0.1,0);
+\draw[thick] (0,1) -- (0.1,0.6); \draw[thick] (0,2) -- (0.1,1.2);
+\draw[-Latex] (0,-0.2) -- (0,3) node[above] {\small energy};
+\draw[-Latex] (0,-0.2) -- (0.112,-0.2) node[right] {\small$g=h$};
+\foreach \e in {0,1,2} \node[left] at (0,\e) {\small$\e$};
+\foreach \g/\n in {0.05/0.05,0.1/0.1} \draw (\g,-0.15) -- (\g,-0.25) node[below] {\small$\n$};
+\node[right] at (0.102,0) {\small vacuum}; \node[right] at (0.102,0.75) {\small one anyon};
+\node[right] at (0.102,2.3) {\small charge and flux};
+\end{tikzpicture}
+\caption{The bottom of the spectrum to first order, for $g=h$. The vacuum has energy $0$; one moving anyon has a band of width $8g$ around $1$; a charge with a flux has a continuum of width $16g$ around $2$. In each of the charged sectors the lowest energy is the edge of a band and no vector attains it.}\label{fig:bands}
+\end{figure}
+
+\begin{proof}
+$E_e\le1+\beta$ by testing on one vector $\ket x$. Suppose that $\{f_E=0\}$ has positive measure. At almost every point of this set all first and second derivatives of the $C^2$ function $f_E$ vanish. But $\partial_if_E=2g\sin k_i+O(g\eps)=0$ forces $|\sin k_i|\le C\eps$, hence $|\partial_i^2f_E|\ge 2g|\cos k_i|-Cg\eps>g$, a contradiction. So $F_e(E)$ is injective. The magnetic case is the dual one.
+\end{proof}
+
+\section{A charge and a flux}\label{sec:two}
+
+Now $X=\psi$ and the range of $P$ is $\ell^2$ of the pairs $z=(x,y)$ of a vertex $x$ and a plaquette $y$. We identify $y$ with its center, so $|x-y|\ge1/2$ (largest coordinate).
+
+\phantomsection\label{nt:sgn}\subsection{The sign}
+$V_1$ moves $x$ by $\sigma^z$ and $y$ by $\sigma^x$, with matrix elements $-g\,s(z,z')$ and $-h\,s(z,z')$ for some signs $s(z,z')=\pm1$. The product of the signs along a closed path of the charge alone is the value of $\prod B_p$ over the enclosed plaquettes, which is $-1$ if the path goes around $y$ and $+1$ otherwise (Figure~\ref{fig:braid}). We extend $s$ to all pairs $z,z'$ as the product of the signs along the path which moves $x$ first and then $y$, each by its horizontal and then vertical steps. For a single step of the charge or of the flux, $s(z,z')=s(z',z)$. For steps which move both, the two need not agree: when the charge and the flux hop across the same edge the two products differ by a sign. If $|z'-z|<|x-y|/10$ then $s$ is the sign of a fixed gauge field and is symmetric; the other entries are mixed or long steps, which the error term below absorbs.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\draw[step=1,black!25] (-0.4,-0.4) grid (5.4,4.4);
+\draw[line width=2pt] (1,1) rectangle (4,3);
+\draw[-Latex,line width=2pt] (2,1) -- (2.7,1);
+\fill (1,1) circle (4.5pt) node[below left] {\small$e$};
+\node[draw,fill=black,inner sep=3pt] at (2.5,2.5) {}; \node[below] at (2.5,2.35) {\small$m$};
+\node[right] at (5.7,2) {\small$\prod_{\rm inside}B_p=-1$};
+\end{tikzpicture}
+\caption{The sign. Moving the charge once around a closed path applies $\sigma^z$ on every edge of the path, which equals the product of the $B_p$ inside it. With one flux inside (black square) that product is $-1$.}\label{fig:braid}
+\end{figure}
+
+\subsection{Two copies that do not see each other}
+\phantomsection\label{nt:two}Let $H_\infty=H_e\otimes1+1\otimes H_m$ on $\cH_e\otimes\cH_m$, and $F_\infty(E)$ the reduced operator, as above, of $H_\infty-E$ onto the states with one charge in the first factor and one flux in the second. Set $E_*=E_e+E_m=\inf\spec H_\infty$; then $E_*\le 2+2\beta$.
+
+\begin{lem}\label{lem:compare}
+For $E\le 5/2$, $F_\psi(E)=F_\infty^s(E)+U$, where $F^s_\infty(E)$ has the matrix elements $s(z,z')\bra{z'}F_\infty(E)\ket z$, and for every $N$
+\[
+|\bra{z'}U\ket z|\le C_N\eps^2(1+|x-y|)^{-N}(1+|z'-z|)^{-N}.
+\]
+\end{lem}
+
+\begin{proof}
+Both operators are given by the same Neumann series as in Lemma~\ref{lem:local}. Let $d=|x-y|$ and consider products of $n+2$ factors of radius less than $\ell=d/(8(n+2))$. Every anyon that appears stays within $d/4$ of $x$ or within $d/4$ of $y$, so each factor acts inside one of two disjoint squares $D_x$, $D_y$ (Figure~\ref{fig:copies}). On configurations contained in $D_x\cup D_y$ there is an isometry $J$ from $\cH_e\otimes\cH_m$, sending $\ket{a}\otimes\ket{a''}$ to the state with syndrome $a\cup a''$ built with strings that leave $D_x$ and $D_y$ in opposite directions; it satisfies $\pi_\psi(T)J=J(\pi_e(T)\otimes1)$ for $T$ supported in $D_x$, and similarly in $D_y$. So the two products have the same matrix elements up to the sign relating $J(\ket x\otimes\ket y)$ to $\ket{x,y}$, and applying this to the hopping terms shows that the sign is $s(z,z')$. The difference $F_\psi-F^s_\infty$ therefore comes from products with at least one long factor, and is bounded as in Lemma~\ref{lem:local} by $C_N\eps^2(1+d)^{-N}$. Each of the two operators also has matrix elements bounded by $C_N\eps^2(1+|z'-z|)^{-N}$ beyond nearest neighbours, and at nearest neighbours their hopping parts agree exactly. Take the geometric mean of the two bounds.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\draw[thick] (0,0) rectangle (2,2); \draw[thick] (4.5,0) rectangle (6.5,2);
+\fill (1,1) circle (3.5pt) node[above] {\small$x$};
+\node[draw,fill=black,inner sep=2.4pt] at (5.5,1) {}; \node[above] at (5.5,1.1) {\small$y$};
+\draw[thick,decorate,decoration={snake,amplitude=1pt}] (1,1) -- (-1.3,1);
+\draw[thick,dashed] (5.5,1) -- (7.8,1);
+\draw[<->] (1,-0.4) -- (5.5,-0.4) node[midway,below] {\small$d=|x-y|$};
+\node at (0.35,1.75) {\small$D_x$}; \node at (4.85,1.75) {\small$D_y$};
+\end{tikzpicture}
+\caption{The comparison of Lemma~\ref{lem:compare}. While the charge and the flux stay in the disjoint squares $D_x$ and $D_y$, the pair behaves like a charge in one copy of the system and a flux in another: the strings that define the states leave the two squares in opposite directions.}\label{fig:copies}
+\end{figure}
+
+\subsection{The positive part}
+$F_\infty(E)$ commutes with translations of $x$ and of $y$ separately, so it is multiplication by a function $\Phi_E(q,p)$ of two momenta, and by~\eqref{eq:F} and Lemma~\ref{lem:local}
+\begin{equation}\label{eq:Phi}
+\Phi_E(q,p)=2-E-2g\sum_{i}\cos q_i-2h\sum_i\cos p_i+R_E(q,p),
+\end{equation}
+with real even Fourier coefficients $|R_E(z)|\le C_N\eps^2(1+|z|)^{-N}$.
+
+\begin{lem}\label{lem:sym}
+For small $\eps$ one has $\Phi_{E_*}\ge0$ and $\Phi_{E_*}(0,0)=0$.
+\end{lem}
+
+\begin{proof}
+$H_\infty\ge E_*$ gives $F_\infty(E_*)\ge0$, that is $\Phi_{E_*}\ge0$. Sort the steps $z=(a,b)$ of the pair into those which move only the charge, only the flux, or both. By Lemma~\ref{lem:local} (applied to $H_\infty$, with $\mathbb E$ acting on the first factor and $\mathbb F$ on the second) their coefficients in $R_E$ are at most $C_N(1+|z|)^{-N}$ times $g\eps$, $h\eps$ and $\min(g,h)\,\eps$. From $|e^{ik\cdot z}-1|^2\le|z|_1\sum_i|z_i|\,|e^{ik_i}-1|^2$ and the evenness of the coefficients,
+\[
+|R_E(q,p)-R_E(0,0)|\le C\eps\Big(g\sum_i(1-\cos q_i)+h\sum_i(1-\cos p_i)\Big).
+\]
+So $\Phi_E(q,p)-\Phi_E(0,0)\ge0$ for small $\eps$: the minimum is at the origin. If it were positive, $F_\infty(E)$ would be invertible for $E$ near $E_*$, and $E_*$ would not be in the spectrum of $H_\infty$.
+\end{proof}
+
+Let $c(z)$ be the Fourier coefficients of $\Phi_{E_*}$, so that $\sum_zc(z)=0$. A direct computation with $s=\pm1$ and $c$ real and even gives
+\begin{equation}\label{eq:dirichlet}
+\mathrm{Re}\,\langle\Psi,F^s_\infty(E_*)\Psi\rangle=-\frac12\sum_{z_0}\sum_{z}c(z)\,\big|\Psi(z_0)-s(z_0,z_0+z)\Psi(z_0+z)\big|^2 .
+\end{equation}
+\phantomsection\label{nt:forms}Let $\mathcal Q_e(\Psi)$ be the sum of $|\Psi(x,y)-s\,\Psi(x',y)|^2$ over all edges $xx'$ and all $y$, and $\mathcal Q_m(\Psi)$ the same for moves of $y$.
+
+\begin{lem}\label{lem:positive}
+For small $\eps$,
+\[
+\mathrm{Re}\,\langle\Psi,F^s_\infty(E_*)\Psi\rangle\ge(1-C\eps)\big(g\,\mathcal Q_e(\Psi)+h\,\mathcal Q_m(\Psi)\big).
+\]
+\end{lem}
+
+\begin{proof}
+By~\eqref{eq:Phi} the nearest-neighbour steps have $c=-g(1+O(\eps))$ or $-h(1+O(\eps))$, and these terms of~\eqref{eq:dirichlet} give the two forms. For a general $z$, since $s$ is the product of signs along a path of $|z|_1$ steps, the Cauchy--Schwarz inequality bounds $|\Psi(z_0)-s\Psi(z_0+z)|^2$ by $|z|_1$ times the sum of the squared differences along the path. Summed over $z_0$, each edge is used at most $|z|_1$ times. With the three bounds on the coefficients used in Lemma~\ref{lem:sym}, the steps which move only the charge cost at most $Cg\eps\,\mathcal Q_e$, those which move only the flux at most $Ch\eps\,\mathcal Q_m$, and the mixed ones at most $C\min(g,h)\,\eps\,(\mathcal Q_e+\mathcal Q_m)\le C\eps\,(g\mathcal Q_e+h\mathcal Q_m)$.
+\end{proof}
+
+\begin{lem}[Hardy inequality around a half flux]\label{lem:hardy}
+$\mathcal Q_e(\Psi)\ge\sum_{x,y}w(x-y)\,|\Psi(x,y)|^2$, where $w(r)=4\sin^2\!\frac{\pi}{16n+8}$ for $|r|=n+\frac12$. In particular $w(r)\ge c_H|r|^{-2}$ with $c_H=\frac18$; here $|r|=\max(|r_1|,|r_2|)$.
+\end{lem}
+
+\begin{proof}
+Fix $y$. The vertices at distance $n+\frac12$ from $y$ form a square ring with $L=8n+4$ vertices and $L$ edges, and different rings share no vertex and no edge (Figure~\ref{fig:rings}). The product of the signs around each ring is $-1$. On a cycle of length $L$ with total sign $-1$ the smallest eigenvalue of the form $\sum|\psi_j-s_j\psi_{j+1}|^2$ is $2-2\cos(\pi/L)$. Drop the edges joining different rings. The last assertion follows from $\sin t\ge\frac{8}{\pi}\sin(\frac\pi8)\,t$ for $t\le\pi/8$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.75]
+\foreach \i in {-3,...,2} \foreach \j in {-3,...,2} \fill[black!35] (\i+0.5,\j+0.5) circle (1.5pt);
+\draw[very thick] (-0.5,-0.5) rectangle (0.5,0.5);
+\draw[very thick] (-1.5,-1.5) rectangle (1.5,1.5);
+\draw[very thick] (-2.5,-2.5) rectangle (2.5,2.5);
+\node[draw,circle,inner sep=1.5pt,fill=white] at (0,0) {\small$y$};
+\node[right] at (2.6,0) {ring $n=2$: $L=20$};
+\node[right] at (2.6,1.0) {each ring goes once around $y$:};
+\node[right] at (2.6,0.5) {total sign $-1$};
+\end{tikzpicture}
+\caption{The proof of Lemma~\ref{lem:hardy}. A wave on a ring of length $L$ that changes sign after one turn cannot be constant, and costs at least $2-2\cos(\pi/L)$.}\label{fig:rings}
+\end{figure}
+
+\begin{prop}\label{prop:two}
+If $g,h\ge0$ are small and not both zero, then $H_\psi$ has no eigenvalue in $(-\infty,E_*]$, and $E_\psi\le E_*$. So $\ker(H_\psi-E_\psi)=0$.
+\end{prop}
+
+\begin{proof}
+The inequality of Lemma~\ref{lem:hardy} holds for $\mathcal Q_m$ too, with the flux going around the charge. So by Lemmas~\ref{lem:compare}, \ref{lem:positive} and~\ref{lem:hardy} and the Schur test for $U$,
+\[
+\langle\Psi,F_\psi(E_*)\Psi\rangle\ge\sum_{x,y}\Big((1-C\eps)\,(g+h)\,\frac{c_H}{|x-y|^2}-\frac{C\eps^2}{(1+|x-y|)^3}\Big)|\Psi(x,y)|^2 ,
+\]
+which is positive for $\Psi\ne0$ when $\eps$ is small, because $g+h\ge\eps$. For $E\le E_*$ we have $F_\psi(E)\ge F_\psi(E_*)$, so $F_\psi(E)$ is injective.
+
+For $E_\psi\le E_*$, let $E>E_*$. Then $\Phi_E(0,0)<0$, so there are finitely supported $\phi_1,\phi_2$ with $\langle\phi_1\otimes\phi_2,F_\infty(E)\,\phi_1\otimes\phi_2\rangle<0$. Translating $\phi_1$ and $\phi_2$ far apart, the signs $s$ become a gauge transformation on the support and $U$ tends to zero, so $F_\psi(E)$ is not positive, that is $E_\psi\le E$.
+\end{proof}
+
+\begin{cor}\label{cor:dyon}
+If $g,h\ge0$ are small, then $E_\psi=E_e+E_m$: the least energy of the sector $\psi$ is that of a charge and a flux infinitely far apart.
+\end{cor}
+
+\begin{proof}
+For $g=h=0$ both sides equal $2$. Otherwise $E_\psi\le E_*=E_e+E_m$ by Proposition~\ref{prop:two}. For the other inequality let $E<E_*$. The proof of that proposition shows that $F_\psi(E_*)\ge0$, so $F_\psi(E)\ge F_\psi(E_*)+(E_*-E)\ge E_*-E>0$. So $F_\psi(E)$ has a bounded inverse. In the notation of Section~\ref{sec:one}, $QM(E)Q$ is positive with a bounded inverse, $F_\psi(E)/n_\psi$ is the Schur complement of $M(E)$ with respect to it, and $M(E)=H_0^{-1/2}(H_\psi-E)H_0^{-1/2}$ with $H_0\ge2$ here. So $M(E)$ and with it $H_\psi-E$ have bounded inverses: $E$ is not in the spectrum of $H_\psi$.
+\end{proof}
+
+So no state of the sector $\psi$ lies below the two-particle threshold, and in particular there is no dyon lighter than its two constituents. The statement concerns the bottom of the whole spectrum. It does not exclude a band of bound states which, at some non-zero total momentum, lies below the two-particle states of that momentum but above $E_*$.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+By Proposition~\ref{prop:eigen} it remains to look at the kernels of $H_X-E_X$, and the states of $H$ are obtained from those of $H'$ by composing with $\gamma$. The vacuum $\omega_{h}$ is $\omega_0\circ\gamma$. Proposition~\ref{prop:two} shows that there is no ground state in the sector $\psi$ unless $g=h=0$. Part~(iii) then follows from Proposition~\ref{prop:one}, applied to both fields.
+
+For part~(i), $g=0<h$. Proposition~\ref{prop:one} shows that $\ker(H_m-E_m)=0$. Every $A_v$ commutes with $H'$. So on $\cH_e$ the operator $F_e(E)$ is diagonal in the position of the charge, and by translation invariance it is a number $f_E$, continuous and strictly decreasing in $E$. Testing on $\ket x$ shows $E_e\le1+\beta$, so $f_{E_e}=0$ and $\ker(H_e-E_e)$ is isomorphic to $\ell^2(\Z^2)$, one vector for each position of the static charge. Part~(ii) is dual to part~(i). \qed
+
+\section{A static charge, and a conjecture of Barata and Nill}\label{sec:static}
+
+So far the only charges were dynamical. Put a static external charge at the vertex $0$, that is, \phantomsection\label{nt:src}ask for $A_0=-1$ where the Hamiltonian asks for $A_v=1$ elsewhere:
+\[
+H_q=\sum_{s\ne0}n_s+(1-n_0)+V .
+\]
+For the Euclidean $\Z_N$ Higgs model, Barata and Nill construct the sectors of dynamical charges together with transfer matrices for arbitrary external charges. They prove that a ground vector exists when the total external charge equals that of the sector, and conjecture that otherwise the transfer matrix never attains its norm~\cite[Conjecture~3.3.4]{BN98}. In the Hamiltonian model the sectors are $\pi_X$ and the external charge is in $H_q$. One static charge and the vacuum sector $\pi_1$ have different total charges.
+
+\begin{thm}\label{thm:static}
+There is $\eps_0>0$ such that for $g,h\in[0,\eps_0]$ the following holds for $H_q$.
+\begin{enumerate}
+\item[(a)] In the sector $\pi_e$, whose charge matches the source, there is exactly one ground state.
+\item[(b)] In the vacuum sector $\pi_1$ there is a ground state if $h>0$. In the variables of Section~\ref{sec:signs} it has a charge bound near the vertex $0$.
+\item[(c)] In the sector $\pi_\psi$ there is no ground state if $h>0$: a flux does not bind to the static charge.
+\item[(d)] If $h=0<g$ there is no ground state in the vacuum sector.
+\end{enumerate}
+\end{thm}
+The sector $\pi_m$ of $H_q$, with one flux and no dynamical charge, is not treated here.
+
+Barata and Nill expect the sectors with different total charge to be inequivalent, at least for a generic choice of
+couplings in the free charge phase, and offer Conjecture~3.3.4 as a route to this. Part (b) is a counterexample to the Hamiltonian version of that conjecture, for all small $g,h>0$. In the variables of $H_q$ the ground state has an even number of vertices with $A_v=-1$: it is a superposition of states with none, in which the source is screened, and states with one at $0$ and one at $x$. We have not carried out the argument for the Euclidean transfer matrix for which the conjecture is stated. Binding of a dynamical charge to a static one has been discussed before: Fredenhagen and Marcu remark, in the preprint form of~\cite{FM86}, that the Bricmont--Fr\"ohlich string parameter tests for bound states of a dynamical and a static quark.
+
+Barata and Nill also study sectors with both an electric and a magnetic charge. They define their energies $\epsilon(q)$, note that they do not address whether such dyons exist as particles, and say that they have not tried to confirm the natural conjecture $\epsilon(q)>0$ for $q\ne0$~\cite{BN98}. In the Hamiltonian model with $N=2$, Corollary~\ref{cor:dyon} gives more for the dyon: $E_\psi=E_e+E_m$, which is positive because $H_X\ge(1-\beta)H_0$ in each one-anyon sector. This is a statement about the Hamiltonian sector energies; it does not give $\epsilon(q)$ for the Euclidean model.
+
+\subsection{Trading the source for signs}\label{sec:signs}
+Let $\alpha$ be conjugation by the product of $\sigma^z$ along a ray from $0$ to infinity, and let $\eta_l=-1$ on the edges of the ray and $\eta_l=1$ elsewhere (Figure~\ref{fig:ray}). Then $\alpha(n_0)=1-n_0$, $\alpha$ fixes the other $n_s$ and all $\sigma^z_l$, and $\alpha(\sigma^x_l)=\eta_l\sigma^x_l$. So $H_q=\alpha(H_\eta)$ with
+\[
+H_\eta=H_0-g\sum_l\sigma^z_l-h\sum_l\eta_l\sigma^x_l,
+\]
+and $\pi_1\circ\alpha$ is equivalent to $\pi_e$. The vacuum sector of $H_q$ is therefore the one-charge sector of $H_\eta$, a toric code with no external charge whose field has one half-line of reversed signs.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\draw[step=1,black!25] (-2.4,-1.4) grid (5.4,2.4);
+\draw[line width=2.4pt] (0,0) -- (5.4,0);
+\node[draw,fill=white,circle,inner sep=1.5pt] at (0,0) {\tiny$0$};
+\fill (-1,1) circle (3.5pt) node[above left] {\small$x$};
+\node[right] at (5.6,0) {\small$\eta_l=-1$};
+\end{tikzpicture}
+\caption{The source at $0$ is equivalent to reversing the sign of $h$ on a ray. The dynamical charge is at $x$. Which ray is chosen does not matter: two choices differ by a gauge transformation.}\label{fig:ray}
+\end{figure}
+
+The construction of Proposition~\ref{prop:reduction} applies to $H_\eta$ with the same constants. \phantomsection\label{nt:feta}It gives a reduced operator $F_\eta(E)$ on $\ell^2(\Z^2)$, the position of the charge, as in Section~\ref{sec:one}, with energies measured from the ground state of $H_\eta$ in the sector $\pi_1$. Part~(a) is the statement that this ground state is unique and separated by a gap. Let $F(E)$ be the operator without signs, $M=\inf\spec H_e$ the mass of a charge without the source, and
+\[
+K(x,x')=\bra{x'}F_\eta(M)-F(M)\ket x .
+\]
+
+\begin{lem}\label{lem:fourth}
+For every $N$, $|K(x,x')|\le C_N h^4(1+|x|)^{-N}(1+|x-x'|)^{-N}$, and as $\eps\to0$ with $h>0$
+\[
+\frac1{h^4}\sum_{x,x'}K(x,x')\longrightarrow-10 .
+\]
+\end{lem}
+
+\begin{proof}
+Give every edge its own coupling $h_l$, so that $F$ is a smooth function of $(h_l)$, with derivatives of all orders that are quasi-local~\cite{NSY19,NSY22}; here $F_\eta$ is the value at $h_l=h\eta_l$ and $F$ at $h_l=h$. Let $\tau_l=\pm1$ with an even number of $-1$ around every vertex. Conjugation by $\prod_{\tau_l=-1}\sigma^z_l$, a product of operators $B_p$, preserves $H_0$, reverses $h_l$ where $\tau_l=-1$, and leaves the states $\ket x$ fixed. Hence $\bra{x'}F\ket x$ is unchanged under $h_l\to\tau_lh_l$. So in its Taylor expansion at $h=0$ a monomial in the $h_l$ occurs only if the set $T$ of edges with odd exponent satisfies $\prod_{T}\tau=1$ for all such $\tau$, that is, if $T$ is the edge boundary of a finite set $S$ of vertices. For such $T$,
+\[
+\prod_{l\in T}\eta_l=\begin{cases}-1&\text{if }0\in S,\\1&\text{if }0\notin S,\end{cases}
+\]
+because the ray starts at $0$ and ends outside $S$. A nonempty edge boundary has at least four edges, and it has four only if $S$ is a single vertex. So $F_\eta$ and $F$ have the same Taylor coefficients in $h$ up to order three, for every $g$, and at order four they differ only in the monomial of the four edges at the vertex $0$ (Figure~\ref{fig:star}). This gives $K=O(h^4)$. The same argument applies to any quantity which the signs of $\eta$ can change, and Figure~\ref{fig:source} shows it at work on a finite patch. The decay in $|x|$ comes from locality, choosing the ray to point away from $x$, and the decay in $|x-x'|$ is as in Lemma~\ref{lem:local}.
+
+The same bounds hold for the fifth derivative, and the fourth derivative is continuous in $g$. So $h^{-4}K$ equals its value computed from the fourth order at $g=0$, up to an error $O(g)+O(h)$ which is summable in $x$ and $x'$. At $g=0$ every $A_v$ is conserved, both operators are diagonal in $x$, and they are fixed by the lowest energies of the fluxes in the presence of static charges. Fourth-order perturbation theory in $h$ lowers this energy by $\frac52h^4\sum_vq_v$ plus a term independent of the charges, where $q_v=\pm1$ is the value of $A_v$: the four edges at $v$ can be applied in $24$ orders, and the sum of the reciprocal products of the three intermediate energies is $\frac52$. So each static charge costs $5h^4$, as the numbers in Figure~\ref{fig:static} confirm. In $H_\eta$, the charge at $x=0$ cancels the source and no $q_v$ equals $-1$, while at $x\ne0$ there are two. Hence $K(x,x)=-10h^4\delta_{x,0}+O(h^6)$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\begin{scope}
+\draw[step=1,black!25] (-1.4,-1.4) grid (3.4,1.4);
+\draw[line width=2.4pt] (-1,0) -- (1,0); \draw[line width=2.4pt] (0,-1) -- (0,1);
+\node[draw,fill=white,circle,inner sep=1.5pt] at (0,0) {\tiny$0$};
+\node[below] at (1,-1.5) {\small charge on the source: no vertex with $q_v=-1$};
+\end{scope}
+\begin{scope}[xshift=7cm]
+\draw[step=1,black!25] (-1.4,-1.4) grid (3.4,1.4);
+\node[draw,fill=black!20,circle,inner sep=2pt] at (0,0) {\tiny$0$};
+\fill (2,1) circle (4pt);
+\node[below] at (1,-1.5) {\small charge elsewhere: two such vertices};
+\end{scope}
+\end{tikzpicture}
+\caption{Why the charge stays. Each vertex with $q_v=-1$ costs $5h^4$ through the loops of four flux steps around it (left, thick: the four edges). When the dynamical charge sits on the source there is none.}\label{fig:star}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\input{figs/static}
+\caption{Energy of the fluxes with two static charges minus the energy with none, in units of $h^4$, computed exactly on a $4\times4$ torus. On the torus the loops which wind around it, also of length four, count too: the two charges reverse $3$, $4$ and $6$ loops of length four in the three cases, hence the limits $15$, $20$ and $30$ (dotted). On the infinite lattice the limit is $10$.}\label{fig:static}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\input{figs/source}
+\caption{The same with both fields on. Difference $D$ of the ground energies with and without the source, divided by $h^4$, computed exactly for a $3\times2$ patch of vertices whose boundary absorbs charges ($17$ qubits). There is no term of order below $h^4$ for any of the three values of $g$, and the limit at $g=0$ is $5$.}\label{fig:source}
+\end{figure}
+
+\subsection{Proof of Theorem~\ref{thm:static}}
+\emph{Part (b).} Without signs, $F(M)$ is multiplication in Fourier variables by $f_M(k)$, with $f_M\ge0$, $f_M(0)=0$ and $f_M(k)\le Cg\sum_i(1-\cos k_i)$, as in Lemma~\ref{lem:sym}. For $R>1$ let $\varphi_R(x)=\max\{0,1-\log\max(|x|,1)/\log R\}$. Then $\varphi_R\to1$ pointwise, $0\le\varphi_R\le1$, and the sum of its squared differences over all edges is at most $C/\log R$. Hence
+\[
+\langle\varphi_R,F_\eta(M)\varphi_R\rangle=\langle\varphi_R,F(M)\varphi_R\rangle+\langle\varphi_R,K\varphi_R\rangle\le\frac{Cg}{\log R}+\sum_{x,x'}\varphi_R(x)\varphi_R(x')K(x,x').
+\]
+By Lemma~\ref{lem:fourth} the last sum tends to $\sum K<0$. So $F_\eta(M)$ is not positive, that is, the spectrum of $H_\eta$ in this sector reaches below $M$; call its bottom $E_0$. For $E<M$ we have $F(E)\ge f_E(0)>0$, and $F_\eta(E)-F(E)$ is compact, by the decay in Lemma~\ref{lem:fourth} which holds uniformly for $E\le M$. Hence $0$, which lies at the bottom of the spectrum of $F_\eta(E_0)$, is an eigenvalue. So $E_0$ is an eigenvalue of $H_\eta$, and its eigenvector gives a ground state.
+
+\emph{Part (c).} The sector $\pi_\psi$ of $H_q$ is the one-flux sector of $H_\eta$. The flux hops with amplitude of order $h$ and changes sign around $0$, so this is the problem of Section~\ref{sec:two} with the charge held at $0$. Every other effect of the source is small. In $\bra{y'}F_\eta\ket y$ the argument of Lemma~\ref{lem:fourth} leaves the monomials whose odd edges $T$ form a path $\gamma$ of the dual lattice from $y$ to $y'$, up to the edge boundary of a finite set $S$; the source contributes the sign of $\gamma$ and, beyond it, a factor $-1$ only if $0\in S$. For $y'$ near $y$ such a monomial has degree at least two, and $h^2\le h\eps$, so with Lemma~\ref{lem:local} the effect is at most $C_Nh\eps(1+|y|)^{-N}$. Lemma~\ref{lem:hardy} gives a positive term of order $h/|y|^2$, so as in Proposition~\ref{prop:two} there is no eigenvalue at or below the threshold.
+
+\emph{Part (d).} At $h=0$ we have $H_\eta=H$, and Theorem~\ref{thm:main}(ii) says that $H$ has no ground state with a charge when $g>0$. \qed
+
+\subsection{How strong is the binding}
+To leading order the charge moves with amplitude $g$ and feels a well of depth $10h^4$ at one site. A well of depth $u$ on the square lattice binds with energy close to $32\,g\,e^{-4\pi g/u}$ when $u\ll g$, and close to $u$ when $u\gg g$ (Figure~\ref{fig:well}). So the bound state is large and very weak unless $g$ is of order $h^4$ or smaller.
+
+\begin{figure}[ht]
+\centering
+\input{figs/well}
+\caption{Binding energy of one particle on $\Z^2$ with hopping $g$ and a well of depth $u$ on one site, from the lattice Green function, and the weak coupling formula $32\,g\,e^{-4\pi g/u}$.}\label{fig:well}
+\end{figure}
+
+\section{The leading-order problem in numbers, and what an experiment would see}\label{sec:numerics}
+
+Nothing in this section is used in the proofs. It looks at the simplest effective problem behind them, keeping only the hopping.
+
+\subsection{The sign lattice}
+Give the pair total momentum zero and put $r=y-x$. A charge step and a flux step both move $r$ by one unit, and in a suitable gauge they carry the same sign, which is $-1$ exactly on the bonds crossing one half line from $r=0$ (Figure~\ref{fig:cut}). So to first order
+\[
+H_{\mathrm{rel}}=-t\sum_{r\sim r'}s(r,r')\,\ket{r'}\bra{r},\qquad t=g+h,
+\]
+on the shifted square lattice $\Z^2+(\frac12,\frac12)$. To see what a short-range attraction can do, subtract a well $u\,\one[\,|r|=\frac12\,]$ on the four positions around the origin, and compare with the same problem without the signs. In the model~\eqref{eq:H} the attraction is of order $\eps^2$, far smaller than $t$; here $u$ is a free parameter.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.8]
+\foreach \i in {-3,...,2} \draw[black!35] (\i+0.5,-2.5) -- (\i+0.5,2.5);
+\foreach \j in {-3,...,2} \draw[black!35] (-2.5,\j+0.5) -- (2.5,\j+0.5);
+\foreach \i in {0,1,2} \draw[very thick,dashed] (\i+0.5,-0.5) -- (\i+0.5,0.5);
+\foreach \i in {-3,...,2} \foreach \j in {-3,...,2} \fill (\i+0.5,\j+0.5) circle (1.6pt);
+\foreach \p in {(0.5,0.5),(-0.5,0.5),(0.5,-0.5),(-0.5,-0.5)} \draw[thick] \p circle (5pt);
+\node[draw,circle,inner sep=1pt,fill=white] at (0,0) {\tiny 0};
+\node[right] at (2.8,1.2) {dashed bonds: sign $-1$};
+\node[right] at (2.8,0.6) {circles: the attraction};
+\node[right] at (2.8,0.0) {every loop around $0$ has sign $-1$};
+\end{tikzpicture}
+\caption{The relative position $r=y-x$ of a flux and a charge moves on a square lattice with half a flux quantum through the plaquette at the origin.}\label{fig:cut}
+\end{figure}
+
+\subsection{Bound states}
+Figure~\ref{fig:box} shows the lowest level in boxes of growing size, measured from the edge $-4t$ of the continuum, and Figure~\ref{fig:binding} the binding energy as a function of the depth of the well. Without the sign the pair is bound by any attraction, as usual in two dimensions: at $u=t$ the level settles at $-0.1146\,t$, at $u=t/2$ at $-0.0046\,t$. With the sign the level stays above the continuum edge and decreases to it like $L^{-2}$, and a bound state appears only when the well is deeper than a critical value. This is the content of the Hardy inequality, whose best constant in boxes is shown in Figure~\ref{fig:hardy}. Figures~\ref{fig:dfree}--\ref{fig:dbound} show where the particle is, Figure~\ref{fig:profile} how the lowest state changes at the critical depth, Figure~\ref{fig:levels} the level as a function of the depth, Figure~\ref{fig:flux} what happens between no sign and the sign, and Figure~\ref{fig:critical} how the critical depth depends on the box.
+
+\begin{figure}[ht]
+\centering
+\input{figs/gap_box}
+\caption{Lowest level of $H_{\mathrm{rel}}$ with attraction $u$ in a box of half-width $L$. Black: with the sign; grey: without.}\label{fig:box}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\input{figs/binding}
+\caption{Binding energy in a box of half-width $40$. With the sign a finite depth, about $1.26\,t$, is needed; in the toric code the attraction is of order $\eps^2$ and the threshold is of order $\eps$.}\label{fig:binding}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\input{figs/hardy}
+\caption{The best constant $c$ in $\mathcal Q\ge c\sum w\,|\psi|^2$ on boxes, keeping only the bonds inside the box, with the weight $w$ of Lemma~\ref{lem:hardy}. The lemma says $c\ge1$.}\label{fig:hardy}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\input{figs/density_free}
+\caption{Probability of the relative position in the lowest state without the sign and without attraction, box half-width $20$, central $18\times18$ sites (darker is more probable): largest at the center.}\label{fig:dfree}
+\end{figure}
+\begin{figure}[ht]
+\centering
+\input{figs/density_sign}
+\caption{The same with the sign, averaged over the two lowest states: the particle avoids the flux.}\label{fig:dsign}
+\end{figure}
+\begin{figure}[ht]
+\centering
+\input{figs/density_bound}
+\caption{The same with the sign and a well of depth $u=2t$: a bound state on the four sites around the origin.}\label{fig:dbound}
+\end{figure}
+\begin{figure}[ht]
+\centering
+\input{figs/profile}
+\caption{Probability in the shell $k\le|r|<k+1$ for the lowest state with the sign, box half-width $30$. Below the critical depth the state fills the box; above it decays exponentially.}\label{fig:profile}
+\end{figure}
+\begin{figure}[ht]
+\centering
+\input{figs/levels}
+\caption{Lowest and third eigenvalue of a box of half-width $30$ with the sign, as functions of the depth (the eigenvalues come in pairs). Dotted: the edge $-4t$.}\label{fig:levels}
+\end{figure}
+\begin{figure}[ht]
+\centering
+\input{figs/flux}
+\caption{Lowest level of a box of half-width $16$ when the sign $-1$ on the dashed bonds of Figure~\ref{fig:cut} is replaced by a phase $e^{i\theta}$. The level is highest, and binding hardest, at $\theta=\pi$.}\label{fig:flux}
+\end{figure}
+\begin{figure}[ht]
+\centering
+\input{figs/critical}
+\caption{Depth at which the lowest level of a box crosses the edge $-4t$. The values $1.349$, $1.305$ and $1.283$ at half-widths $12$, $24$, $48$ approach their limit like $1/L$; extrapolation gives $1.261\,t$.}\label{fig:critical}
+\end{figure}
+
+\subsection{An experiment}
+Toric code states have been prepared on a superconducting processor~\cite{Sat21} and related spin liquids on an array of Rydberg atoms~\cite{Sem21}. The theorem suggests the following measurement: create one anyon or a pair with a string operator, switch on the field, and record $A_v$ and $B_p$ after a time $t$. To leading order in the fields, valid for $t\ll\eps^{-2}$:
+\begin{itemize}
+\item A single charge is found at distance $x=(x_1,x_2)$ from where it was made with probability $J_{x_1}(2gt)^2J_{x_2}(2gt)^2$, where $J_n$ is the Bessel function. It returns with probability $J_0(2gt)^4$, which tends to zero like $t^{-2}$.
+\item At $g=0$ the charge does not move at all, to every order: $A_v$ is conserved. A flux made next to it spreads like a free particle, apart from the sign.
+\item A charge and a flux made next to each other separate. Figure~\ref{fig:near} shows the probability of finding them still close, computed for $g=h$ by integrating over the total momentum, with and without the sign, and Figure~\ref{fig:density} the distribution of $r$ at the last time. The two curves of Figure~\ref{fig:near} are close: the sign decides what happens at the lowest energies, and matters little in the first few hopping times.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\input{figs/near}
+\caption{Probability that the charge and the flux are within distance $\frac32$ of each other, starting from distance $\frac12$, for $g=h$.}\label{fig:near}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\input{figs/density}
+\caption{Distribution of $r=y-x$ at the last time of Figure~\ref{fig:near} (darker is more probable; the circle is $r=0$).}\label{fig:density}
+\end{figure}
+
+\section{Open questions}
+\begin{enumerate}
+\item Does Theorem~\ref{thm:static}(b) hold for the Euclidean transfer matrix of~\cite{BN98}? The attraction there should come from the same loops of flux around the static line.
+\item Does the theorem hold in the whole deconfined phase of~\eqref{eq:H}, whose boundary is known only numerically~\cite{VDS09,TKPS10,WDP12}? Every step here uses a convergent expansion in $g$ and $h$: the anyon bound of Proposition~\ref{prop:few} needs $\beta\le1/5$, and the hopping must dominate the corrections of Lemma~\ref{lem:local}.
+\item Which anyons have ground states under a general small perturbation? When the perturbation moves an anyon only at second or higher order, the hopping is no longer larger than the attraction by a whole factor of $1/\eps$, and the last step of Proposition~\ref{prop:two} needs the two amplitudes computed.
+\item For the quantum double of a non-abelian group, which dyons have ground states under a gauge-invariant perturbation? Fluxes then carry internal states, the sign $s$ is replaced by a matrix, and Lemma~\ref{lem:hardy} needs the holonomy around each ring to have no invariant vector.
+\item In three dimensions one type of excitation is a loop. Does an analogue of Proposition~\ref{prop:few} hold when the energy of an excitation grows with its size?
+\item What replaces the missing ground state dynamically? A charge and a flux prepared next to each other separate, but the rate at which the probability of finding them close decays is not given by these methods, which only rule out eigenvectors.
+\end{enumerate}
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The numerical figures of Sections~\ref{sec:static} and~\ref{sec:numerics} are produced by the programs \texttt{two\_anyon.py}, \texttt{dynamics.py}, \texttt{make\_figs.py}, \texttt{more\_figs.py}, \texttt{static\_charge.py} and \texttt{source\_check.py}, distributed with the source. They need only NumPy and SciPy. They are also at
+\url{https://github.com/yspennstate/ground-states-of-the-toric-code-in-a-magnetic-field}.
+\end{sloppypar}
+
+\begin{sloppypar}
+Math Brain, a shared record of claims and proofs,
+is at \url{https://github.com/yspennstate/math-brain-public}, and
+the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+\end{sloppypar}
+
+\section*{Acknowledgments}
+This work was done with AI agents, Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory
+that Claude and Codex (OpenAI) agents have built, and working inside the Brain framework~\cite{BrainFramework}; see
+also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there. This entity is included in the funding declaration above.
+
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}
+\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. Agents running Claude Sonnet 5.6 (Anthropic) produced the statements, proofs, computations and text of this paper under the author's direction. The question is that of Cha, Naaijkens and Nachtergaele~\cite{CNN18}. Separate Claude agents reviewed the statements and proofs. No person has checked the proofs line by line. The author directed the work and decides on its dissemination. The author takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{99}
+\bibitem{AFH07} R.~Alicki, M.~Fannes and M.~Horodecki, \emph{A statistical mechanics view on Kitaev's proposal for quantum memories}, J. Phys. A \textbf{40} (2007), 6451--6467.
+\bibitem{BN98} J.~C.~A.~Barata and F.~Nill, \emph{Dyonic sectors and intertwiner connections in $2+1$-dimensional lattice $\Z_N$-Higgs models}, Comm. Math. Phys. \textbf{191} (1998), 409--466. arXiv:hep-th/9612007.
+\bibitem{BKR78} O.~Bratteli, A.~Kishimoto and D.~W.~Robinson, \emph{Ground states of quantum spin systems}, Comm. Math. Phys. \textbf{64} (1978), 41--48.
+\bibitem{BHM10} S.~Bravyi, M.~B.~Hastings and S.~Michalakis, \emph{Topological quantum order: stability under local perturbations}, J. Math. Phys. \textbf{51} (2010), 093512.
+\bibitem{CNN18} M.~Cha, P.~Naaijkens and B.~Nachtergaele, \emph{The complete set of infinite volume ground states for Kitaev's abelian quantum double models}, Comm. Math. Phys. \textbf{357} (2018), 125--157. arXiv:1608.04449.
+\bibitem{CNN20} M.~Cha, P.~Naaijkens and B.~Nachtergaele, \emph{On the stability of charges in infinite quantum spin systems}, Comm. Math. Phys. \textbf{373} (2020), 219--264. arXiv:1804.03203.
+\bibitem{FM83} K.~Fredenhagen and M.~Marcu, \emph{Charged states in $\Z_2$ gauge theories}, Comm. Math. Phys. \textbf{92} (1983), 81--119.
+\bibitem{FM86} K.~Fredenhagen and M.~Marcu, \emph{Confinement criterion for QCD with dynamical quarks}, Phys. Rev.
+Lett. \textbf{56} (1986), 223--224; preprint DESY 85-008.
+\bibitem{FS78} E.~Fradkin and L.~Susskind, \emph{Order and disorder in gauge systems and magnets}, Phys. Rev. D \textbf{17} (1978), 2637--2658.
+\bibitem{FS79} E.~Fradkin and S.~H.~Shenker, \emph{Phase diagrams of lattice gauge theories with Higgs fields}, Phys. Rev. D \textbf{19} (1979), 3682--3697.
+\bibitem{Kit03} A.~Yu.~Kitaev, \emph{Fault-tolerant quantum computation by anyons}, Ann. Physics \textbf{303} (2003), 2--30.
+\bibitem{KS75} J.~Kogut and L.~Susskind, \emph{Hamiltonian formulation of Wilson's lattice gauge theories}, Phys. Rev. D \textbf{11} (1975), 395--408.
+\bibitem{LW99} A.~Laptev and T.~Weidl, \emph{Hardy inequalities for magnetic Dirichlet forms}, in: Mathematical results in quantum mechanics, Oper. Theory Adv. Appl. \textbf{108}, Birkh\"auser, 1999, 299--305.
+\bibitem{MZ13} S.~Michalakis and J.~P.~Zwolak, \emph{Stability of frustration-free Hamiltonians}, Comm. Math. Phys. \textbf{322} (2013), 277--302.
+\bibitem{Naa11} P.~Naaijkens, \emph{Localized endomorphisms in Kitaev's toric code on the plane}, Rev. Math. Phys. \textbf{23} (2011), 347--373.
+\bibitem{NSY22} B.~Nachtergaele, R.~Sims and A.~Young, \emph{Quasi-locality bounds for quantum lattice systems. Part II. Perturbations of frustration-free spin models with gapped ground states}, Ann. Henri Poincar\'e \textbf{23} (2022), 393--511. arXiv:2010.15337.
+\bibitem{NSY19} B.~Nachtergaele, R.~Sims and A.~Young, \emph{Quasi-locality bounds for quantum lattice systems. I. Lieb--Robinson bounds, quasi-local maps, and spectral flow automorphisms}, J. Math. Phys. \textbf{60} (2019), 061101. arXiv:1810.02428.
+\bibitem{RS75} M.~Reed and B.~Simon, \emph{Methods of modern mathematical physics. II. Fourier analysis, self-adjointness}, Academic Press, 1975.
+\bibitem{Sat21} K.~J.~Satzinger, Y.~J.~Liu, A.~Smith, C.~Knapp, M.~Newman, C.~Jones, Z.~Chen, C.~Quintana, X.~Mi, A.~Dunsworth, C.~Gidney, I.~Aleiner, F.~Arute, K.~Arya, J.~Atalaya, R.~Babbush, J.~C.~Bardin, R.~Barends, J.~Basso, A.~Bengtsson, A.~Bilmes, M.~Broughton, B.~B.~Buckley, D.~A.~Buell, B.~Burkett, N.~Bushnell, B.~Chiaro, R.~Collins, W.~Courtney, S.~Demura, A.~R.~Derk, D.~Eppens, C.~Erickson, L.~Faoro, E.~Farhi, A.~G.~Fowler, B.~Foxen, M.~Giustina, A.~Greene, J.~A.~Gross, M.~P.~Harrigan, S.~D.~Harrington, J.~Hilton, S.~Hong, T.~Huang, W.~J.~Huggins, L.~B.~Ioffe, S.~V.~Isakov, E.~Jeffrey, Z.~Jiang, D.~Kafri, K.~Kechedzhi, T.~Khattar, S.~Kim, P.~V.~Klimov, A.~N.~Korotkov, F.~Kostritsa, D.~Landhuis, P.~Laptev, A.~Locharla, E.~Lucero, O.~Martin, J.~R.~McClean, M.~McEwen, K.~C.~Miao, M.~Mohseni, S.~Montazeri, W.~Mruczkiewicz, J.~Mutus, O.~Naaman, M.~Neeley, C.~Neill, M.~Y.~Niu, T.~E.~O’Brien, A.~Opremcak, B.~Pató, A.~Petukhov, N.~C.~Rubin, D.~Sank, V.~Shvarts, D.~Strain, M.~Szalay, B.~Villalonga, T.~C.~White, Z.~Yao, P.~Yeh, J.~Yoo, A.~Zalcman, H.~Neven, S.~Boixo, A.~Megrant, Y.~Chen, J.~Kelly, V.~Smelyanskiy, A.~Kitaev, M.~Knap, F.~Pollmann and P.~Roushan, \emph{Realizing topologically ordered states on a quantum processor}, Science \textbf{374} (2021), 1237--1241.
+\bibitem{Sem21} G.~Semeghini, H.~Levine, A.~Keesling, S.~Ebadi, T.~T.~Wang, D.~Bluvstein, R.~Verresen, H.~Pichler, M.~Kalinowski, R.~Samajdar, A.~Omran, S.~Sachdev, A.~Vishwanath, M.~Greiner, V.~Vuletić and M.~D.~Lukin, \emph{Probing topological spin liquids on a programmable quantum simulator}, Science \textbf{374} (2021), 1242--1247.
+\bibitem{Shm26} Y.~Shmalo, \emph{Complete ground-state exhaustion, thermal screening, and pinning transitions in non-Abelian Kitaev quantum doubles on the plane}, preprint (2026), \href{https://doi.org/10.5281/zenodo.25649497}{doi:10.5281/zenodo.25649497}.
+
+\bibitem{TKPS10} I.~S.~Tupitsyn, A.~Kitaev, N.~V.~Prokof'ev and P.~C.~E.~Stamp, \emph{Topological multicritical point in the phase diagram of the toric code model and three-dimensional lattice gauge Higgs model}, Phys. Rev. B \textbf{82} (2010), 085114.
+\bibitem{VDS09} J.~Vidal, S.~Dusuel and K.~P.~Schmidt, \emph{Low-energy effective theory of the toric code model in a parallel magnetic field}, Phys. Rev. B \textbf{79} (2009), 033109.
+\bibitem{Weg71} F.~J.~Wegner, \emph{Duality in generalized Ising models and phase transitions without local order parameters}, J. Math. Phys. \textbf{12} (1971), 2259--2272.
+\bibitem{WDP12} F.~Wu, Y.~Deng and N.~Prokof'ev, \emph{Phase diagram of the toric code model in a parallel magnetic field}, Phys. Rev. B \textbf{85} (2012), 195104.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{app:notation}
+\pdflinkmargin=0pt
+\renewcommand{\arraystretch}{1.55}\setlength{\tabcolsep}{9pt}
+\begin{longtable}{@{}p{.24\textwidth}p{.42\textwidth}p{.10\textwidth}p{.08\textwidth}@{}}
+\toprule
+symbol & meaning & section & page\\
+\midrule
+\endhead
+$A_v,B_p$; $v,p$; $\Z^2$ & stabilizers at a vertex $v$ and a plaquette $p$ of the square lattice $\Z^2$ & \S\ref{sec:model} & \pageref{nt:stab} \\
+$\sigma^x_l,\sigma^z_l$ & Pauli operators on the edge $l$ & \S\ref{sec:model} & \pageref{nt:stab} \\
+$H$, $V$; $S_s$, $n_s$ & Hamiltonian and field terms; $S_s$ is a stabilizer, $n_s=(1-S_s)/2$ & \S\ref{sec:model} & \pageref{eq:H} \\
+$g,h$; $\eps_0$ & the two fields; the smallness constant & \S\ref{sec:model} & \pageref{thm:main} \\
+$E$, $\St$, $\cA$; $\tau_t,\delta$ & edges; vertices and plaquettes; quasi-local algebra; dynamics and its generator & \S\ref{sec:setting} & \pageref{nt:lat} \\
+$\omega$ & a state of $\cA$ & \S\ref{sec:setting} & \pageref{def:ground} \\
+$e,m,\psi$; $X$; $\pi_X,\cH_X,\ket a$ & charge, flux and their combination; charge type; sector representations and syndrome basis ($\psi$ also names an eigenvector in Section~\ref{sec:one}) & \S\ref{sec:setting} & \pageref{nt:sec} \\
+$N(\omega)$ & expected number of anyons & \S\ref{sec:setting} & \pageref{nt:num} \\
+$P^\pm_l,R^\pm_l$; $V_1$, $S$ & pair and hopping projections; hopping part of $V$ & \S\ref{sec:reduction} & \pageref{nt:pair} \\
+$\gamma$; $\eps$; $H'=H_0+W$; $W_b$, $\Phi$, $\Phi_b$, $G$ & change of variables; $\eps=\max(g,h)$; new Hamiltonian and its local terms; $W-V_1$; a fast decaying function & \S\ref{sec:reduction} & \pageref{prop:reduction} \\
+$N_b,\Pi_b$; $\beta,\beta_\ell$ & anyons in a ball and the projection onto none; form bounds & \S\ref{sec:reduction} & \pageref{eq:annihil} \\
+$\mathbb E,\mathbb F$ & averages over the $A_v$ and over the $B_p$ & \S\ref{sec:reduction} & \pageref{lem:gauge} \\
+$\St_R$, $\Pi_a$ & the part of $\St$ in a box of side $2R$; projection onto the syndrome $a$ & \S\ref{sec:few} & \pageref{nt:box} \\
+$H_X,E_X$; $Q_M$; $\spec$ & sector Hamiltonian and its bottom; projection used to cut off far excitations; spectrum & \S\ref{sec:sectors} & \pageref{nt:hx} \\
+$K,M(E),F_X(E)$; $P,Q$; $n_X$ & reduced operators; projection onto the fewest anyons and its complement; that fewest number & \S\ref{sec:one} & \pageref{nt:red} \\
+$x,y$; $s(z,z')$ & positions of the charge and of the flux; signs from the mutual statistics & \S\ref{sec:two} & \pageref{nt:sgn} \\
+$H_q$; $\alpha$, $\eta_l$, $H_\eta$ & model with a static charge; the change to signs & \S\ref{sec:static} & \pageref{nt:src} \\
+$F(E)$, $F_\eta$, $M$, $K(x,x')$, $\tau_l$ & reduced operators without and with signs, charge mass, effect of the source, edge signs & \S\ref{sec:signs} & \pageref{nt:feta} \\
+$H_\infty,F_\infty,E_*,\Phi_E$; $F_\psi$, $F^s_\infty$ & two independent copies; threshold; symbol; reduced operator of the pair and its signed model & \S\ref{sec:two} & \pageref{nt:two} \\
+$\mathcal Q_e,\mathcal Q_m$; $w$, $c_H$ & forms of the two hoppings; Hardy weight & \S\ref{sec:two} & \pageref{nt:forms} \\
+$C$, $C_N$, $O(\cdot)$ & constants independent of the fields and the volume; $C_N$ depends on $N$ & \S\ref{sec:reduction} & \pageref{prop:reduction} \\
+$f_E(k)$, $c_E$, $r_E$; $k=(k_1,k_2)$ & band function of one anyon, its constant and remainder; momentum & \S\ref{sec:one} & \pageref{nt:band} \\
+$\Psi$ & wave function of the two anyons & \S\ref{sec:two} & \pageref{eq:dirichlet} \\
+\bottomrule
+\end{longtable}
+
+\end{document}

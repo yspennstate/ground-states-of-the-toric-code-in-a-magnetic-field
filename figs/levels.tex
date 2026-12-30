@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[width=0.76\textwidth,height=5.6cm,legend style={font=\footnotesize},xlabel={depth $u/t$},ylabel={energy$/t$},legend pos=south west]
+\addplot[black,thick] coordinates {(0,-3.9911)(0.25,-3.99121)(0.5,-3.9914)(0.75,-3.99174)(1,-3.99261)(1.25,-3.99712)(1.5,-4.03785)(1.75,-4.13579)(2,-4.27128)(2.25,-4.43178)(2.5,-4.60979)(2.75,-4.80057)(3,-5.00095)(3.25,-5.20873)(3.5,-5.42235)(3.75,-5.64066)(4,-5.86278)};
+\addlegendentry{lowest level}
+\addplot[black!55,dashed] coordinates {(0,-3.98212)(0.25,-3.98212)(0.5,-3.98212)(0.75,-3.98212)(1,-3.98212)(1.25,-3.98212)(1.5,-3.98766)(1.75,-3.9892)(2,-3.9897)(2.25,-3.98994)(2.5,-3.99008)(2.75,-3.99017)(3,-3.99023)(3.25,-3.99028)(3.5,-3.99032)(3.75,-3.99035)(4,-3.99037)};
+\addlegendentry{third level}
+\addplot[black,dotted] coordinates {(0,-4)(4,-4)};
+\addlegendentry{bulk edge $-4t$}
+\end{axis}
+\end{tikzpicture}

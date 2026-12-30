@@ -1,0 +1,8 @@
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth,height=5cm,xmode=log,ymin=0,xlabel={box half-width $L$},ylabel={best constant},legend pos=south east,xtick={3,5,10,20,40},xticklabels={3,5,10,20,40}]
+\addplot[black,mark=*] coordinates {(3,1.15557) (5,1.17612) (10,1.19288) (20,1.20402) (40,1.21218)};
+\addlegendentry{computed}
+\addplot[black!55,dashed] coordinates {(3,1) (40,1)};
+\addlegendentry{Lemma on rings}
+\end{axis}
+\end{tikzpicture}

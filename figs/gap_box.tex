@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth,height=6.5cm,xmode=log,xlabel={box half-width $L$},ylabel={$E_0(L)+4t$ (units of $t$)},legend style={font=\small},legend pos=north east,xtick={5,10,20,40,80,120},xticklabels={5,10,20,40,80,120},extra y ticks={0},extra y tick style={grid=major},scaled y ticks=false]
+\addplot[black,mark=*] coordinates {(5,0.14407) (10,0.0480733) (20,0.0150979) (40,0.00438444) (80,0.00119372)};
+\addlegendentry{with the sign, $u=t$}
+\addplot[black,mark=square*] coordinates {(5,0.219476) (10,0.0667898) (20,0.0186296) (40,0.00493266) (80,0.00126983)};
+\addlegendentry{with the sign, $u=t/2$}
+\addplot[black!55,mark=square,mark options={solid},dashed] coordinates {(5,0.0715109) (10,0.00970029) (20,-0.00285046) (40,-0.00451742) (80,-0.00459301)};
+\addlegendentry{without, $u=t/2$}
+\addplot[black!55,mark=o,mark options={solid},dashed] coordinates {(5,-0.0993168) (10,-0.114239) (20,-0.114618) (40,-0.114618) (80,-0.114618)};
+\addlegendentry{without, $u=t$}
+\end{axis}
+\end{tikzpicture}

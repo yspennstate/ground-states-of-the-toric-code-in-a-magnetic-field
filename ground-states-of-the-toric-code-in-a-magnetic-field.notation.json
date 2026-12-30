@@ -1,0 +1,706 @@
+{
+  "labels": {
+    "def:ground": [
+      "2.1",
+      "4",
+      "thm.2.1"
+    ],
+    "eq:H": [
+      "1",
+      "2",
+      "equation.1"
+    ],
+    "eq:annihil": [
+      "4",
+      "6",
+      "equation.4"
+    ],
+    "eq:dirichlet": [
+      "9",
+      "13",
+      "equation.9"
+    ],
+    "lem:gauge": [
+      "3.3",
+      "6",
+      "thm.3.3"
+    ],
+    "nt:band": [
+      "6",
+      "10",
+      "section*.9"
+    ],
+    "nt:box": [
+      "4",
+      "7",
+      "section*.6"
+    ],
+    "nt:feta": [
+      "9.1",
+      "16",
+      "section*.14"
+    ],
+    "nt:forms": [
+      "7.3",
+      "13",
+      "section*.12"
+    ],
+    "nt:hx": [
+      "5",
+      "9",
+      "section*.7"
+    ],
+    "nt:lat": [
+      "2.1",
+      "4",
+      "section*.2"
+    ],
+    "nt:num": [
+      "2.2",
+      "5",
+      "section*.4"
+    ],
+    "nt:pair": [
+      "3",
+      "5",
+      "section*.5"
+    ],
+    "nt:red": [
+      "6",
+      "9",
+      "section*.8"
+    ],
+    "nt:sec": [
+      "2.2",
+      "4",
+      "section*.3"
+    ],
+    "nt:sgn": [
+      "7",
+      "11",
+      "section*.10"
+    ],
+    "nt:src": [
+      "9",
+      "15",
+      "section*.13"
+    ],
+    "nt:stab": [
+      "1.1",
+      "2",
+      "section*.1"
+    ],
+    "nt:two": [
+      "7.2",
+      "12",
+      "section*.11"
+    ],
+    "prop:reduction": [
+      "3.2",
+      "6",
+      "thm.3.2"
+    ],
+    "sec:few": [
+      "4",
+      "7",
+      "section.4"
+    ],
+    "sec:model": [
+      "1.1",
+      "2",
+      "subsection.1.1"
+    ],
+    "sec:one": [
+      "6",
+      "9",
+      "section.6"
+    ],
+    "sec:reduction": [
+      "3",
+      "5",
+      "section.3"
+    ],
+    "sec:sectors": [
+      "5",
+      "8",
+      "section.5"
+    ],
+    "sec:setting": [
+      "2",
+      "4",
+      "section.2"
+    ],
+    "sec:signs": [
+      "9.1",
+      "15",
+      "subsection.9.1"
+    ],
+    "sec:static": [
+      "9",
+      "15",
+      "section.9"
+    ],
+    "sec:two": [
+      "7",
+      "11",
+      "section.7"
+    ],
+    "thm:main": [
+      "1.1",
+      "2",
+      "thm.1.1"
+    ]
+  },
+  "pdf": "592026296d6ac429299344937cd78af24d33a750bfb11f176897eee7021acdaa",
+  "review": {
+    "items": {
+      "64:T@sec:signs": {
+        "reason": "a projection, coefficient, distance or cutoff named inside one argument",
+        "row": 0
+      },
+      "64:U_a@sec:few": {
+        "reason": "a projection, coefficient, distance or cutoff named inside one argument",
+        "row": 0
+      },
+      "64:\\varphi_R@sec:static": {
+        "reason": "a projection, coefficient, distance or cutoff named inside one argument",
+        "row": 0
+      },
+      "64:c@sec:two": {
+        "reason": "a projection, coefficient, distance or cutoff named inside one argument",
+        "row": 0
+      },
+      "64:d@sec:two": {
+        "reason": "a projection, coefficient, distance or cutoff named inside one argument",
+        "row": 0
+      },
+      "64:r@sec:numerics": {
+        "reason": "a projection, coefficient, distance or cutoff named inside one argument",
+        "row": 0
+      },
+      "70:A": {
+        "reason": "local observable, state or weight used in a single argument",
+        "row": 0
+      },
+      "70:A_u": {
+        "reason": "variant of a stabilizer listed in this row",
+        "row": 1
+      },
+      "70:D": {
+        "reason": "introduced inside the proof of the change of variables and used only there",
+        "row": 0
+      },
+      "70:D^{-1}": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:D_x": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:D_y": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:E'": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:E_0": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:E_\\psi": {
+        "reason": "sector Hamiltonian or bottom for one charge type",
+        "row": 14
+      },
+      "70:E_e": {
+        "reason": "sector Hamiltonian or bottom for one charge type",
+        "row": 14
+      },
+      "70:E_m": {
+        "reason": "sector Hamiltonian or bottom for one charge type",
+        "row": 14
+      },
+      "70:F_e": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:H_0^{-1/2}": {
+        "reason": "variant of the anyon number or Hamiltonian in this row",
+        "row": 3
+      },
+      "70:H_0^{-1}": {
+        "reason": "variant of the anyon number or Hamiltonian in this row",
+        "row": 3
+      },
+      "70:H_1": {
+        "reason": "sector Hamiltonian or bottom for one charge type",
+        "row": 14
+      },
+      "70:H_\\psi": {
+        "reason": "sector Hamiltonian or bottom for one charge type",
+        "row": 14
+      },
+      "70:H_e": {
+        "reason": "sector Hamiltonian or bottom for one charge type",
+        "row": 14
+      },
+      "70:H_m": {
+        "reason": "sector Hamiltonian or bottom for one charge type",
+        "row": 14
+      },
+      "70:J": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:J_0": {
+        "reason": "used only in the numerical discussion, defined in the sentence that uses it",
+        "row": 0
+      },
+      "70:J_n": {
+        "reason": "used only in the numerical discussion, defined in the sentence that uses it",
+        "row": 0
+      },
+      "70:J_{x_1}": {
+        "reason": "used only in the numerical discussion, defined in the sentence that uses it",
+        "row": 0
+      },
+      "70:J_{x_2}": {
+        "reason": "used only in the numerical discussion, defined in the sentence that uses it",
+        "row": 0
+      },
+      "70:K_0": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:K_a": {
+        "reason": "local observable, state or weight used in a single argument",
+        "row": 0
+      },
+      "70:K_{\\ge\\ell}": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:L": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:L^{-2}": {
+        "reason": "used only in the numerical discussion, defined in the sentence that uses it",
+        "row": 0
+      },
+      "70:R": {
+        "reason": "edge, its end vertices, neighbouring plaquettes or projections of this row",
+        "row": 9
+      },
+      "70:R_E": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:R_X": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:T_a": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:U": {
+        "reason": "introduced inside the proof of the change of variables and used only there",
+        "row": 0
+      },
+      "70:V_2": {
+        "reason": "introduced inside the proof of the change of variables and used only there",
+        "row": 0
+      },
+      "70:V_{2,x}": {
+        "reason": "introduced inside the proof of the change of variables and used only there",
+        "row": 0
+      },
+      "70:\\Delta": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:\\Phi^{(1)}_x": {
+        "reason": "introduced inside the proof of the change of variables and used only there",
+        "row": 0
+      },
+      "70:\\Phi_{E_*}": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:\\Pi": {
+        "reason": "local observable, state or weight used in a single argument",
+        "row": 0
+      },
+      "70:\\Theta": {
+        "reason": "local observable, state or weight used in a single argument",
+        "row": 0
+      },
+      "70:\\Z_2": {
+        "reason": "standard name of a group, used without further meaning",
+        "row": 0
+      },
+      "70:\\Z_N": {
+        "reason": "standard name of a group, used without further meaning",
+        "row": 0
+      },
+      "70:\\alpha_1": {
+        "reason": "introduced inside the proof of the change of variables and used only there",
+        "row": 0
+      },
+      "70:\\alpha_r": {
+        "reason": "introduced inside the proof of the change of variables and used only there",
+        "row": 0
+      },
+      "70:\\beta^\\Phi_\\ell": {
+        "reason": "indicator or constant belonging to the projections of this row",
+        "row": 11
+      },
+      "70:\\bra": {
+        "reason": "sector representation, space or basis of this row",
+        "row": 7
+      },
+      "70:\\cH_e": {
+        "reason": "sector representation, space or basis of this row",
+        "row": 7
+      },
+      "70:\\cH_m": {
+        "reason": "sector representation, space or basis of this row",
+        "row": 7
+      },
+      "70:\\eps^2": {
+        "reason": "power of a field already listed in this row",
+        "row": 4
+      },
+      "70:\\epsilon": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:\\eta": {
+        "reason": "local observable, state or weight used in a single argument",
+        "row": 0
+      },
+      "70:\\gamma_1": {
+        "reason": "introduced inside the proof of the change of variables and used only there",
+        "row": 0
+      },
+      "70:\\gamma_2": {
+        "reason": "introduced inside the proof of the change of variables and used only there",
+        "row": 0
+      },
+      "70:\\kappa": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:\\lambda_X": {
+        "reason": "local observable, state or weight used in a single argument",
+        "row": 0
+      },
+      "70:\\mathbbC": {
+        "reason": "local observable, state or weight used in a single argument",
+        "row": 0
+      },
+      "70:\\mathcalF_0": {
+        "reason": "introduced inside the proof of the change of variables and used only there",
+        "row": 0
+      },
+      "70:\\mathcalF_1": {
+        "reason": "introduced inside the proof of the change of variables and used only there",
+        "row": 0
+      },
+      "70:\\mathcalF_r": {
+        "reason": "introduced inside the proof of the change of variables and used only there",
+        "row": 0
+      },
+      "70:\\mathrm{Re}": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:\\mathrm{loc}": {
+        "reason": "local observable, state or weight used in a single argument",
+        "row": 0
+      },
+      "70:\\mathrm{rad}": {
+        "reason": "support ball or radius attached to the terms of this row",
+        "row": 10
+      },
+      "70:\\mathrm{rel}": {
+        "reason": "used only in the numerical discussion, defined in the sentence that uses it",
+        "row": 0
+      },
+      "70:\\mathrm{tr}": {
+        "reason": "local observable, state or weight used in a single argument",
+        "row": 0
+      },
+      "70:\\mu": {
+        "reason": "local observable, state or weight used in a single argument",
+        "row": 0
+      },
+      "70:\\omega'": {
+        "reason": "a particular state of the algebra listed here",
+        "row": 6
+      },
+      "70:\\omega_0": {
+        "reason": "a particular state of the algebra listed here",
+        "row": 6
+      },
+      "70:\\omega_M": {
+        "reason": "a particular state of the algebra listed here",
+        "row": 6
+      },
+      "70:\\omega_X": {
+        "reason": "local observable, state or weight used in a single argument",
+        "row": 0
+      },
+      "70:\\omega_h": {
+        "reason": "a particular state of the algebra listed here",
+        "row": 6
+      },
+      "70:\\one": {
+        "reason": "indicator or constant belonging to the projections of this row",
+        "row": 11
+      },
+      "70:\\phi": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:\\phi_1": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:\\phi_2": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:\\pi": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:\\pi_1": {
+        "reason": "sector representation, space or basis of this row",
+        "row": 7
+      },
+      "70:\\pi_\\psi": {
+        "reason": "sector representation, space or basis of this row",
+        "row": 7
+      },
+      "70:\\pi_e": {
+        "reason": "sector representation, space or basis of this row",
+        "row": 7
+      },
+      "70:\\pi_m": {
+        "reason": "sector representation, space or basis of this row",
+        "row": 7
+      },
+      "70:\\rho_X": {
+        "reason": "local observable, state or weight used in a single argument",
+        "row": 0
+      },
+      "70:\\sigma^x": {
+        "reason": "Pauli operator of this row written without its edge index",
+        "row": 2
+      },
+      "70:\\sigma^z": {
+        "reason": "Pauli operator of this row written without its edge index",
+        "row": 2
+      },
+      "70:\\tau": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:\\tau'": {
+        "reason": "local observable, state or weight used in a single argument",
+        "row": 0
+      },
+      "70:\\tau^{H(r)}_t": {
+        "reason": "introduced inside the proof of the change of variables and used only there",
+        "row": 0
+      },
+      "70:\\theta": {
+        "reason": "used only in the numerical discussion, defined in the sentence that uses it",
+        "row": 0
+      },
+      "70:\\xi": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:a'": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:a''": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:a_0": {
+        "reason": "local observable, state or weight used in a single argument",
+        "row": 0
+      },
+      "70:b": {
+        "reason": "support ball or radius attached to the terms of this row",
+        "row": 10
+      },
+      "70:d^2": {
+        "reason": "local observable, state or weight used in a single argument",
+        "row": 0
+      },
+      "70:e^{-4\\pig/u}": {
+        "reason": "used only in the numerical discussion, defined in the sentence that uses it",
+        "row": 0
+      },
+      "70:e^{itH_X}": {
+        "reason": "local observable, state or weight used in a single argument",
+        "row": 0
+      },
+      "70:f_M": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:h^4": {
+        "reason": "power of a field already listed in this row",
+        "row": 4
+      },
+      "70:h_l": {
+        "reason": "introduced inside the proof of the change of variables and used only there",
+        "row": 0
+      },
+      "70:h_x": {
+        "reason": "introduced inside the proof of the change of variables and used only there",
+        "row": 0
+      },
+      "70:i": {
+        "reason": "introduced inside the proof of the change of variables and used only there",
+        "row": 0
+      },
+      "70:k_i": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:l": {
+        "reason": "edge, its end vertices, neighbouring plaquettes or projections of this row",
+        "row": 9
+      },
+      "70:n": {
+        "reason": "local observable, state or weight used in a single argument",
+        "row": 0
+      },
+      "70:n_0": {
+        "reason": "variant of the anyon number or Hamiltonian in this row",
+        "row": 3
+      },
+      "70:n_\\psi": {
+        "reason": "value of the fewest anyon number of this row",
+        "row": 15
+      },
+      "70:n_p": {
+        "reason": "variant of the anyon number or Hamiltonian in this row",
+        "row": 3
+      },
+      "70:n_q": {
+        "reason": "variant of the anyon number or Hamiltonian in this row",
+        "row": 3
+      },
+      "70:n_u": {
+        "reason": "variant of the anyon number or Hamiltonian in this row",
+        "row": 3
+      },
+      "70:n_v": {
+        "reason": "variant of the anyon number or Hamiltonian in this row",
+        "row": 3
+      },
+      "70:p_i": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:q": {
+        "reason": "edge, its end vertices, neighbouring plaquettes or projections of this row",
+        "row": 9
+      },
+      "70:q_i": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:q_v": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:r'": {
+        "reason": "used only in the numerical discussion, defined in the sentence that uses it",
+        "row": 0
+      },
+      "70:t": {
+        "reason": "introduced inside the proof of the change of variables and used only there",
+        "row": 0
+      },
+      "70:t^{-2}": {
+        "reason": "used only in the numerical discussion, defined in the sentence that uses it",
+        "row": 0
+      },
+      "70:target-row-10@prop:reduction": {
+        "reason": "the remaining symbols of this row are introduced in the running text of the linked section",
+        "row": 10
+      },
+      "70:target-row-11@eq:annihil": {
+        "reason": "the remaining symbols of this row are introduced in the running text of the linked section",
+        "row": 11
+      },
+      "70:target-row-14@nt:hx": {
+        "reason": "the remaining symbols of this row are introduced in the running text of the linked section",
+        "row": 14
+      },
+      "70:target-row-16@nt:sgn": {
+        "reason": "the remaining symbols of this row are introduced in the running text of the linked section",
+        "row": 16
+      },
+      "70:target-row-17@nt:src": {
+        "reason": "the remaining symbols of this row are introduced in the running text of the linked section",
+        "row": 17
+      },
+      "70:target-row-18@nt:feta": {
+        "reason": "the remaining symbols of this row are introduced in the running text of the linked section",
+        "row": 18
+      },
+      "70:target-row-19@nt:two": {
+        "reason": "the remaining symbols of this row are introduced in the running text of the linked section",
+        "row": 19
+      },
+      "70:target-row-1@nt:stab": {
+        "reason": "the remaining symbols of this row are introduced in the running text of the linked section",
+        "row": 1
+      },
+      "70:target-row-20@nt:forms": {
+        "reason": "the remaining symbols of this row are introduced in the running text of the linked section",
+        "row": 20
+      },
+      "70:target-row-21@prop:reduction": {
+        "reason": "the remaining symbols of this row are introduced in the running text of the linked section",
+        "row": 21
+      },
+      "70:target-row-7@nt:sec": {
+        "reason": "the remaining symbols of this row are introduced in the running text of the linked section",
+        "row": 7
+      },
+      "70:target-row-9@nt:pair": {
+        "reason": "the remaining symbols of this row are introduced in the running text of the linked section",
+        "row": 9
+      },
+      "70:u": {
+        "reason": "edge, its end vertices, neighbouring plaquettes or projections of this row",
+        "row": 9
+      },
+      "70:y'": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      },
+      "70:z_0": {
+        "reason": "auxiliary operator, index or vector of one estimate, defined where used",
+        "row": 0
+      }
+    },
+    "source": "85eb041e5cf5c45a63ac88f6d86b35b523bf81f087b4489ab7577766da9aae0b"
+  },
+  "source": "85eb041e5cf5c45a63ac88f6d86b35b523bf81f087b4489ab7577766da9aae0b",
+  "version": "1.0"
+}
